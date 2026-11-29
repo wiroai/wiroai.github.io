@@ -89,12 +89,12 @@
 <tr>
 <td><code class="notranslate">toolsets</code></td>
 <td>No</td>
-<td>Tool groups to load: any of <code class="notranslate">models</code>, <code class="notranslate">workflows</code> and <code class="notranslate">agents</code>. All groups load when it is left out</td>
+<td>Tool groups to load: any of <code class="notranslate">models</code>, <code class="notranslate">workflows</code> and <code class="notranslate">agents</code>. All groups load when it is left out, the Controls tools included</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
 <h2 dir="auto" id="tools">Tools</h2>
-<p dir="auto">With all groups loaded, the server gives the Agent Panel 50 tools:</p>
+<p dir="auto">With all groups loaded, the server gives the Agent Panel 59 tools:</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -117,15 +117,19 @@
 </tr>
 <tr>
 <td><code class="notranslate">agents</code></td>
-<td><code class="notranslate">list_agent_templates</code>, <code class="notranslate">get_agent_template</code>, <code class="notranslate">list_agent_skills</code>, <code class="notranslate">deploy_agent</code>, <code class="notranslate">list_my_agents</code>, <code class="notranslate">get_my_agent</code>, <code class="notranslate">control_agent</code>, <code class="notranslate">update_agent</code>, <code class="notranslate">apply_agent_skills</code>, <code class="notranslate">set_agent_credentials</code>, <code class="notranslate">connect_agent_oauth</code>, <code class="notranslate">disconnect_agent_oauth</code>, <code class="notranslate">manage_agent_custom_skill</code>, <code class="notranslate">manage_agent_billing</code>, <code class="notranslate">get_agent_activity</code>, <code class="notranslate">delete_agent</code>, <code class="notranslate">list_projects</code>, <code class="notranslate">bind_agent_project</code></td>
+<td><code class="notranslate">list_agent_templates</code>, <code class="notranslate">get_agent_template</code>, <code class="notranslate">list_agent_skills</code>, <code class="notranslate">deploy_agent</code>, <code class="notranslate">list_my_agents</code>, <code class="notranslate">get_my_agent</code>, <code class="notranslate">control_agent</code>, <code class="notranslate">update_agent</code>, <code class="notranslate">manage_agent_billing</code>, <code class="notranslate">get_agent_activity</code>, <code class="notranslate">delete_agent</code>, <code class="notranslate">apply_agent_skills</code>, <code class="notranslate">set_agent_credentials</code>, <code class="notranslate">list_agent_connectors</code>, <code class="notranslate">connect_agent_connector</code>, <code class="notranslate">set_agent_connector_accounts</code>, <code class="notranslate">disconnect_agent_connector</code>, <code class="notranslate">get_agent_connector_permissions</code>, <code class="notranslate">set_agent_connector_permissions</code>, <code class="notranslate">manage_agent_custom_skill</code>, <code class="notranslate">list_projects</code>, <code class="notranslate">bind_agent_project</code></td>
 </tr>
 <tr>
 <td><code class="notranslate">workflows</code> or <code class="notranslate">agents</code></td>
-<td><code class="notranslate">send_agent_message</code>, <code class="notranslate">get_agent_message</code>, <code class="notranslate">get_agent_conversation</code>, <code class="notranslate">cancel_agent_message</code>, <code class="notranslate">delete_agent_session</code>, <code class="notranslate">list_studio_results</code>, <code class="notranslate">save_workflow_from_agent</code></td>
+<td><code class="notranslate">send_agent_message</code>, <code class="notranslate">get_agent_message</code>, <code class="notranslate">get_agent_conversation</code>, <code class="notranslate">cancel_agent_message</code>, <code class="notranslate">delete_agent_session</code>, <code class="notranslate">list_studio_results</code>, <code class="notranslate">save_workflow_from_agent</code>, <code class="notranslate">answer_agent_approval</code></td>
+</tr>
+<tr>
+<td>Controls, when <code class="notranslate">toolsets</code> is left out</td>
+<td><code class="notranslate">get_controls</code>, <code class="notranslate">check_model_access</code>, <code class="notranslate">manage_spend_limit</code>, <code class="notranslate">manage_model_access</code></td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p dir="auto"><code class="notranslate">workflows</code> also loads the model tools a workflow needs: <code class="notranslate">search_models</code>, <code class="notranslate">get_model_schema</code>, <code class="notranslate">recommend_model</code> and <code class="notranslate">upload_file</code>. What each tool does is described in the <a href="https://github.com/wiroai/Wiro-MCP#available-tools">Wiro MCP server README</a>. The server also offers four MCP prompts: <code class="notranslate">build_workflow</code>, <code class="notranslate">deploy_agent</code>, <code class="notranslate">create_with_studio</code> and <code class="notranslate">talk_to_my_agent</code>.</p>
+<p dir="auto"><code class="notranslate">workflows</code> also loads the model tools a workflow needs: <code class="notranslate">search_models</code>, <code class="notranslate">get_model_schema</code>, <code class="notranslate">recommend_model</code> and <code class="notranslate">upload_file</code>. An agent's outside services, such as ad accounts, stores and mailboxes, connect to it as connectors. The Controls tools show and change your workspace's Spend Limits and Model Access rules. What each tool does is described in the <a href="https://github.com/wiroai/Wiro-MCP#available-tools">Wiro MCP server README</a>. The server also offers four MCP prompts: <code class="notranslate">build_workflow</code>, <code class="notranslate">deploy_agent</code>, <code class="notranslate">create_with_studio</code> and <code class="notranslate">talk_to_my_agent</code>.</p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Zed/blob/main/docs/screenshots/agent-panel-tools.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Zed/main/docs/screenshots/agent-panel-tools.png" alt="Wiro AI model tools in the Configure MCP Tools list of Zed's Agent Panel" style="max-width: 100%;"></a></p>
 <h2 dir="auto" id="try-it">Try it</h2>
 <p dir="auto">Open the Agent Panel and ask, for example:</p>
@@ -136,7 +140,7 @@
 <li><em>"Build a workflow that turns a product photo into a short ad video"</em></li>
 <li><em>"Which agent templates can manage Instagram? What does each plan cost?"</em></li>
 </ul>
-<p dir="auto">Searching models and reading their parameters and prices is free. Running a model or a workflow, and messages to Studio or the Workflow Agent, are charged to the project's wallet. Messages to your own agents use the agent's credits. Tools with a known price, such as deploying an agent or buying credits, show the price first and act only after you confirm. Zed also asks you to approve each tool call unless you change its <a href="https://zed.dev/docs/ai/tool-permissions">tool permissions</a>.</p>
+<p dir="auto">Searching models and reading their parameters and prices is free. Running a model or a workflow, and messages to Studio or the Workflow Agent, are charged to the project's wallet. Messages to your own agents use the AI usage their plan includes, then your Wiro balance. Tools with a known price, such as deploying an agent or moving it to a larger plan, show the price first and act only after you confirm. Deleting something and changing a spend limit or a Model Access rule show a summary first and wait for your confirmation too. Zed also asks you to approve each tool call unless you change its <a href="https://zed.dev/docs/ai/tool-permissions">tool permissions</a>.</p>
 <h2 dir="auto" id="hosted-server">Hosted server</h2>
 <p dir="auto">Zed can also connect to the hosted Wiro AI MCP server at <code class="notranslate">https://mcp.wiro.ai/v1</code> without this extension: add it as a remote server in <strong>Settings → AI → MCP Servers</strong> and sign in with your Wiro AI account when Zed asks. See the <a href="https://wiro.ai/docs/wiro-mcp-server">MCP docs</a> for details.</p>
 <h2 dir="auto" id="development">Development</h2>
