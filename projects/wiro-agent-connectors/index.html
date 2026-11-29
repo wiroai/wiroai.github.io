@@ -899,7 +899,7 @@
 <tr>
 <td><code class="notranslate">get_app_metadata</code></td>
 <td>read</td>
-<td>What an app is: its record, app info for one locale (subtitle, categories, age rating, privacy URL), latest versions, the live version's description, keywords, promotional text and what's new, and the public App Store listing of one country (price, genre, rating, rating count, live description).</td>
+<td>What an app is: its record, app info for one locale (subtitle, categories, age rating, privacy URL), latest versions, the live version's description, keywords, promotional text and what's new, and the public App Store listing of one country (price, genre, rating, rating count, live description). A part the key's role cannot read is left out, and <code class="notranslate">notes</code> says which.</td>
 </tr>
 <tr>
 <td><code class="notranslate">list_subscriptions</code></td>
@@ -2177,7 +2177,7 @@
 <tr>
 <td><code class="notranslate">get_store_listing</code></td>
 <td>read</td>
-<td>The live store listing as people see it, from the app's public store page in one language and country: title, short and full description, category, developer, content rating, star rating, price and icon. It opens no edit and needs no Play Console permission.</td>
+<td>The live store listing as people see it, from the app's public store page in one language and country: title, short and full description, category, developer, content rating, star rating, price and icon. It opens no edit and needs no Play Console permission. An app with no public store page in that country gives <code class="notranslate">available: false</code>.</td>
 </tr>
 <tr>
 <td><code class="notranslate">update_store_listing</code></td>
@@ -2192,7 +2192,7 @@
 <tr>
 <td><code class="notranslate">list_in_app_products</code></td>
 <td>read</td>
-<td>In-app products (sku, status, name, default and regional price), or the newer one-time products with their purchase options.</td>
+<td>One-time products with their purchase options and regional price (the default), or the legacy in-app products (sku, status, name, default and regional price), which Google Play no longer serves for an app whose catalog has moved to one-time products.</td>
 </tr>
 <tr>
 <td><code class="notranslate">api_get</code></td>

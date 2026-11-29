@@ -174,7 +174,7 @@
 </tbody>
 </table></markdown-accessiblity-table>
 <p dir="auto">The Wiro AI task token stays on the server; a job can only be read by the user who started it or by an administrator. Starting a job needs the access level from the settings plus edit rights on the post or image. Requests use the <a href="https://wiro.ai/docs/authentication"><code class="notranslate">x-api-key</code> header</a> (plus <code class="notranslate">x-nonce</code> and <code class="notranslate">x-signature</code> for signature-based projects), and the gateway gets the key as a Bearer token.</p>
-<p dir="auto">Prices follow the way Wiro AI bills a run: the first price row whose values match the request's settings, then the row's method (per run, per output, per character, per 1024 x 1024 block, by tokens or by run time). LLM prices are estimated from the gateway's token prices.</p>
+<p dir="auto">Prices follow the way Wiro AI bills a run: the first price row whose values match the request's settings, then the row's method (per run, per output file, per prompt character, per started 1024 x 1024 block of the output, per second of input audio or video, per input and output token, or by run time). LLM prices are estimated from the gateway's token prices.</p>
 <h2 dir="auto" id="hooks">Hooks</h2>
 <div class="highlight highlight-text-html-php" dir="auto"><pre class="notranslate"><span class="pl-c">// Who can use Wiro AI. The setting picks the starting value.</span>
 <span class="pl-en">add_filter</span>( <span class="pl-s">'<span class="pl-s">wiro_ai_generate_capability</span>'</span>, <span class="pl-k">fn</span> () =&gt; <span class="pl-s">'<span class="pl-s">manage_options</span>'</span> );

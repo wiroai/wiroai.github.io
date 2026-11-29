@@ -70,7 +70,7 @@
 <p dir="auto">Search for <strong>Wiro AI</strong> in <strong>Get Extensions</strong> and click <strong>Install</strong>. New versions appear under <strong>Check for Updates</strong> in the same menu.</p>
 </li>
 </ol>
-<p dir="auto"><strong>From a file:</strong> download <code class="notranslate">wiro_ai-1.1.0.zip</code> from the <a href="https://github.com/wiroai/Wiro-Blender/releases/latest">latest release</a> and drag it into Blender, or choose <strong>Install from Disk</strong> in the menu at the top right of <strong>Get Extensions</strong>.</p>
+<p dir="auto"><strong>From a file:</strong> download <code class="notranslate">wiro_ai-1.1.2.zip</code> from the <a href="https://github.com/wiroai/Wiro-Blender/releases/latest">latest release</a> and drag it into Blender, or choose <strong>Install from Disk</strong> in the menu at the top right of <strong>Get Extensions</strong>.</p>
 <p dir="auto">The models run online, so <strong>Allow Online Access</strong> has to be on (<strong>Edit &gt; Preferences &gt; System &gt; Network</strong>). The panel tells you when it is off.</p>
 <h2 dir="auto" id="set-your-api-key">Set your API key</h2>
 <p dir="auto">Create a project at <a href="https://wiro.ai/panel/project/new">wiro.ai/panel/project/new</a> and copy its API key. Then open <strong>Edit &gt; Preferences &gt; Add-ons &gt; Wiro AI 3D Generator</strong> and paste it into <strong>API key</strong>. If the project uses signature-based authentication, paste the API secret too. <strong>Check API Key</strong> asks Wiro AI whether the key works and reads your wallet balance, which is free.</p>
@@ -189,10 +189,10 @@ python -m pytest</pre></div>
 mkdir -p dist
 blender --command extension build --source-dir wiro_ai --output-dir dist</pre></div>
 <p dir="auto">The smoke test installs the package and runs every panel through its real operator against a fake Wiro AI API, without network access:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">blender --command extension install-file -r user_default dist/wiro_ai-1.1.0.zip
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">blender --command extension install-file -r user_default dist/wiro_ai-1.1.2.zip
 blender --background --factory-startup --python-exit-code 1 --python tests/blender/smoke_test.py -- tests/fixtures/cube.glb</pre></div>
 <p dir="auto"><code class="notranslate">tests/blender/live_test.py</code> makes real runs and is billed to the key's wallet, so it stays out of CI. CI runs lint and the unit tests on Python 3.11 and 3.13, and the manifest check, build and smoke test on Blender 4.2.23 and 5.3.0. <code class="notranslate">python scripts/update_catalog.py</code> refreshes <code class="notranslate">wiro_ai/data/catalog.json</code> from the public catalog.</p>
-<p dir="auto">Pushing a tag such as <code class="notranslate">v1.1.0</code> runs the Release workflow: it builds the package with Blender, attaches it to the GitHub release and publishes the extension repository (<code class="notranslate">index.json</code> and an <code class="notranslate">index.html</code> page) on GitHub Pages.</p>
+<p dir="auto">Pushing a tag such as <code class="notranslate">v1.1.2</code> runs the Release workflow: it builds the package with Blender, attaches it to the GitHub release and publishes the extension repository (<code class="notranslate">index.json</code> and an <code class="notranslate">index.html</code> page) on GitHub Pages.</p>
 <h2 dir="auto" id="pricing">Pricing</h2>
 <p dir="auto">Each run is billed to the Wiro AI wallet of the API key's project at the model's price. Every panel shows the price for its current settings above its button, and the History panel shows what each finished run cost. Some examples:</p>
 <markdown-accessiblity-table><table role="table">

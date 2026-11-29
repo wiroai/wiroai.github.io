@@ -632,6 +632,10 @@ project uses the team wallet.</p>
 <p dir="auto">All tools publish typed MCP input and output schemas. Successful calls return<br>
 <code class="notranslate">structuredContent</code> for reliable chaining, concise text <code class="notranslate">content</code> for clients<br>
 that only render text, and MCP resource links for generated media.<br>
+A program that prices each setting itself can get a model's price rows, as Wiro<br>
+bills them, from <code class="notranslate">get_model_schema</code>: it sends <code class="notranslate">_meta: { "ai.wiro/priceList": true }</code><br>
+in the <code class="notranslate">tools/call</code> params, and the result's <code class="notranslate">_meta</code> holds the rows under the same<br>
+key (<code class="notranslate">PRICE_LIST_META_KEY</code>). Without that ask the rows are left out.<br>
 Every tool that takes arguments refuses an argument it does not know and names<br>
 the right one where it can, such as <code class="notranslate">taskid</code> for <code class="notranslate">task_id</code>. The one exception is<br>
 a call that carries <code class="notranslate">toolCallId</code>, a key some clients add on their own: it reads<br>
