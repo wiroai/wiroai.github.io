@@ -58,8 +58,9 @@ a model provider, all on one API key.</p>
 <div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">hermes plugins install wiro-media --enable   <span class="pl-c"><span class="pl-c">#</span> tools and media backends</span>
 hermes plugins install wiro                  <span class="pl-c"><span class="pl-c">#</span> chat models, then pick Wiro AI in `hermes model`</span>
 hermes config <span class="pl-c1">set</span> WIRO_API_KEY <span class="pl-k">&lt;</span>your-key<span class="pl-k">&gt;</span></pre></div>
-<p dir="auto">Until the <code class="notranslate">wiro-media</code> catalog listing lands, install it from the repository:<br>
-<code class="notranslate">hermes plugins install "https://github.com/wiroai/Wiro-Hermes#wiro-media" --enable</code>.</p>
+<p dir="auto">Hermes older than 0.23.1 cannot find them in the plugin catalog; there, install from the repository:<br>
+<code class="notranslate">hermes plugins install "https://github.com/wiroai/Wiro-Hermes#wiro-media" --enable</code> and<br>
+<code class="notranslate">hermes plugins install "https://github.com/wiroai/Wiro-Hermes#wiro"</code>.</p>
 <p dir="auto">Create a key at <a href="https://wiro.ai/panel/project">wiro.ai/panel/project</a>. Each plugin's README<br>
 covers setup, models and settings: <a href="https://github.com/wiroai/Wiro-Hermes/blob/main/wiro-media/README.md"><code class="notranslate">wiro-media</code></a>, <a href="https://github.com/wiroai/Wiro-Hermes/blob/main/wiro/README.md"><code class="notranslate">wiro</code></a>.<br>
 Hermes loads model providers and tool plugins through separate paths, so they are two plugins;<br>
