@@ -167,16 +167,18 @@ probe command, use <code class="notranslate">openclaw mcp show wiro</code>, rest
 need Docker but not Node.js:</p>
 <div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">docker run -i --rm -e WIRO_API_KEY wiroai/wiro-mcp</pre></div>
 <p dir="auto"><code class="notranslate">-e WIRO_API_KEY</code> hands the variable from your environment to the container.<br>
-For a project with signature-based auth, add <code class="notranslate">-e WIRO_API_SECRET</code> as well.<br>
-<code class="notranslate">WIRO_TOOLSETS</code> passes through the same way. Keep <code class="notranslate">-i</code>, since the server reads<br>
-its requests from stdin, and leave out <code class="notranslate">-t</code>.</p>
+For a project with signature-based auth, add <code class="notranslate">-e WIRO_API_SECRET</code> as well. To<br>
+choose tool groups, hand over <code class="notranslate">WIRO_TOOLSETS</code> the same way with<br>
+<code class="notranslate">-e WIRO_TOOLSETS</code>: the container gets only the variables named with <code class="notranslate">-e</code>, so<br>
+without it every group loads. Keep <code class="notranslate">-i</code>, since the server reads its requests<br>
+from stdin, and leave out <code class="notranslate">-t</code>.</p>
 <p dir="auto">In a client config, <code class="notranslate">docker</code> is the command and the credentials go in <code class="notranslate">env</code>.<br>
 This works in Cursor, Claude Desktop and Windsurf:</p>
 <div class="highlight highlight-source-json" dir="auto"><pre class="notranslate">{
   <span class="pl-ent">"mcpServers"</span>: {
     <span class="pl-ent">"wiro"</span>: {
       <span class="pl-ent">"command"</span>: <span class="pl-s"><span class="pl-pds">"</span>docker<span class="pl-pds">"</span></span>,
-      <span class="pl-ent">"args"</span>: [<span class="pl-s"><span class="pl-pds">"</span>run<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-i<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>--rm<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-e<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>WIRO_API_KEY<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-e<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>WIRO_API_SECRET<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>wiroai/wiro-mcp<span class="pl-pds">"</span></span>],
+      <span class="pl-ent">"args"</span>: [<span class="pl-s"><span class="pl-pds">"</span>run<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-i<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>--rm<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-e<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>WIRO_API_KEY<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-e<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>WIRO_API_SECRET<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-e<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>WIRO_TOOLSETS<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>wiroai/wiro-mcp<span class="pl-pds">"</span></span>],
       <span class="pl-ent">"env"</span>: {
         <span class="pl-ent">"WIRO_API_KEY"</span>: <span class="pl-s"><span class="pl-pds">"</span>your-api-key<span class="pl-pds">"</span></span>,
         <span class="pl-ent">"WIRO_API_SECRET"</span>: <span class="pl-s"><span class="pl-pds">"</span>your-api-secret<span class="pl-pds">"</span></span>
@@ -185,9 +187,10 @@ This works in Cursor, Claude Desktop and Windsurf:</p>
   }
 }</pre></div>
 <p dir="auto"><strong>Claude Code:</strong></p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">claude mcp add wiro -e WIRO_API_KEY=your-api-key -e WIRO_API_SECRET=your-api-secret -- docker run -i --rm -e WIRO_API_KEY -e WIRO_API_SECRET wiroai/wiro-mcp</pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">claude mcp add wiro -e WIRO_API_KEY=your-api-key -e WIRO_API_SECRET=your-api-secret -- docker run -i --rm -e WIRO_API_KEY -e WIRO_API_SECRET -e WIRO_TOOLSETS wiroai/wiro-mcp</pre></div>
 <p dir="auto">For an API Key Only project, leave out the <code class="notranslate">WIRO_API_SECRET</code> value. Docker only<br>
-passes variables that are set, so the <code class="notranslate">-e WIRO_API_SECRET</code> argument can stay.</p>
+passes variables that are set, so the <code class="notranslate">-e WIRO_API_SECRET</code> argument can stay,<br>
+and so can <code class="notranslate">-e WIRO_TOOLSETS</code> when you load every group.</p>
 <p dir="auto">Image tags follow the npm versions: <code class="notranslate">wiroai/wiro-mcp:&lt;version&gt;</code> pins a release<br>
 and <code class="notranslate">latest</code> is the newest one. A client does not fetch a newer <code class="notranslate">latest</code> by<br>
 itself, so run <code class="notranslate">docker pull wiroai/wiro-mcp</code> to update. Pulling once before the<br>
@@ -549,7 +552,10 @@ they come in.</p>
 </table></markdown-accessiblity-table>
 <p dir="auto">Only the account owner, a team admin or the organization's owner can change them; other<br>
 team members can read them. Calls act as the person who created the connected project, so<br>
-with a team, connect a project you created as an admin. Every change shows a summary first<br>
+with a team, connect a project you created as an admin. A project's Key Access also limits<br>
+its API key, whoever created it: a Run Access key can read them but not change them, and a<br>
+Read Access key can do neither. Only someone signed in to wiro.ai can change a project's Key<br>
+Access, on the project's page. Every change shows a summary first<br>
 (what it covers, the value before and after, what was spent this period) and is made only<br>
 when the summary's own call is repeated with <code class="notranslate">confirm: true</code>. A confirm saves only the change<br>
 its summary showed: if the limit or rule changed in between, or the call asks for something<br>
@@ -591,14 +597,31 @@ they appear as ready-made commands.</p>
 <code class="notranslate">WIRO_TOOLSETS</code> to a comma-separated list of <code class="notranslate">models</code>, <code class="notranslate">workflows</code>, <code class="notranslate">agents</code><br>
 and <code class="notranslate">controls</code> to load only those. <code class="notranslate">get_account</code>, <code class="notranslate">get_playbook</code> and <code class="notranslate">search_docs</code> are always<br>
 available, and <code class="notranslate">workflows</code> also brings the model search tools it needs. The<br>
-conversation tools for Studio and the Workflow Agent, with<br>
-<code class="notranslate">save_workflow_from_agent</code>, come with either <code class="notranslate">workflows</code> or <code class="notranslate">agents</code>, and each<br>
-prompt appears only when its tools are loaded. If a job needs a tool from a<br>
-group that is not loaded, the server instructions tell the assistant to say so.</p>
+conversation tools come with either <code class="notranslate">workflows</code> or <code class="notranslate">agents</code>: <code class="notranslate">send_agent_message</code><br>
+and the tools that read, cancel and delete a conversation, with<br>
+<code class="notranslate">list_studio_results</code>, <code class="notranslate">save_workflow_from_agent</code> and <code class="notranslate">answer_agent_approval</code>.<br>
+They talk to Studio, the Workflow Agent and your deployed agents alike, so<br>
+<code class="notranslate">workflows</code> alone can still message an agent you deployed and answer its<br>
+approval cards. Each prompt appears only when its tools are loaded. If a job<br>
+needs a tool from a group that is not loaded, the server instructions tell the<br>
+assistant to say so.</p>
 <div class="highlight highlight-source-json" dir="auto"><pre class="notranslate"><span class="pl-ent">"env"</span>: {
   <span class="pl-ent">"WIRO_API_KEY"</span>: <span class="pl-s"><span class="pl-pds">"</span>your-api-key<span class="pl-pds">"</span></span>,
   <span class="pl-ent">"WIRO_TOOLSETS"</span>: <span class="pl-s"><span class="pl-pds">"</span>models,workflows<span class="pl-pds">"</span></span>
 }</pre></div>
+<p dir="auto">Names are case-insensitive and the spaces around them are ignored. When<br>
+<code class="notranslate">WIRO_TOOLSETS</code> is set, every name in it must be one of the four groups. An<br>
+unknown name, even next to valid ones (<code class="notranslate">models,readonly</code>), stops the server<br>
+before it loads any tool, and so does a value with no name in it, such as <code class="notranslate">,</code>.<br>
+The error lists the unknown names and the valid ones:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">Error: WIRO_TOOLSETS has an unknown tool group: "readonly". Valid tool groups: models, workflows, agents, controls.
+</code></pre>
+<p dir="auto">So a typo such as <code class="notranslate">model</code> never loads more tools than you asked for. Some<br>
+clients show only that the server failed to start or closed the connection;<br>
+the error itself is in the client's log for that server. Left out, empty or<br>
+blank, <code class="notranslate">WIRO_TOOLSETS</code> loads every group: some clients pass an optional setting<br>
+they were not given as an empty value. With Docker, pass <code class="notranslate">-e WIRO_TOOLSETS</code> as<br>
+well (see <a href="#docker">Docker</a>).</p>
 <h3 dir="auto" id="paid-and-irreversible-actions">Paid and irreversible actions</h3>
 <p dir="auto">Running a model or workflow, sending a message to Studio or the Workflow Agent,<br>
 and messages to your own agents (which use the AI usage their plan includes, then<br>
@@ -769,7 +792,7 @@ includes an executable <code class="notranslate">nextAction</code>:</p>
 <tbody>
 <tr>
 <td><code class="notranslate">createMcpServer(client, options?)</code></td>
-<td>Creates an McpServer with the tools, prompts and server instructions registered. <code class="notranslate">options.toolsets</code> picks tool groups and the prompts that use them; <code class="notranslate">options.instructions</code> replaces the instructions; <code class="notranslate">options.wrapTool(tool, handler)</code> returns the handler to register for each tool, for your own logging or permission checks; <code class="notranslate">options.maxToolInputElements</code> caps the array elements and object members one tool call may carry (default 10000, <code class="notranslate">Infinity</code> turns the check off)</td>
+<td>Creates an McpServer with the tools, prompts and server instructions registered. <code class="notranslate">options.toolsets</code> (an array or other list of group names) picks tool groups and the prompts that use them, and a name that is not in <code class="notranslate">TOOLSETS</code> throws; <code class="notranslate">options.instructions</code> replaces the instructions; <code class="notranslate">options.wrapTool(tool, handler)</code> returns the handler to register for each tool, for your own logging or permission checks; <code class="notranslate">options.maxToolInputElements</code> caps the array elements and object members one tool call may carry (default 10000, <code class="notranslate">Infinity</code> turns the check off)</td>
 </tr>
 <tr>
 <td><code class="notranslate">WiroClient</code></td>
@@ -789,7 +812,7 @@ includes an executable <code class="notranslate">nextAction</code>:</p>
 </tr>
 <tr>
 <td><code class="notranslate">parseToolsets(value)</code></td>
-<td>Parse a <code class="notranslate">WIRO_TOOLSETS</code>-style list such as <code class="notranslate">"models,agents"</code></td>
+<td>Parse a <code class="notranslate">WIRO_TOOLSETS</code>-style list such as <code class="notranslate">"models,agents"</code>. Returns <code class="notranslate">undefined</code> for a missing or blank value, which loads every group, and throws when the list names a group that does not exist or names none</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -835,7 +858,7 @@ includes an executable <code class="notranslate">nextAction</code>:</p>
 <tr>
 <td><code class="notranslate">WIRO_TOOLSETS</code></td>
 <td>No</td>
-<td>Comma-separated tool groups to load: <code class="notranslate">models</code>, <code class="notranslate">workflows</code>, <code class="notranslate">agents</code>, <code class="notranslate">controls</code> (default: all)</td>
+<td>Comma-separated tool groups to load: <code class="notranslate">models</code>, <code class="notranslate">workflows</code>, <code class="notranslate">agents</code>, <code class="notranslate">controls</code> (default, and when empty: all). An unknown name stops the server from starting</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>

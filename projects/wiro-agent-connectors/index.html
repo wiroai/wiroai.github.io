@@ -43,8 +43,8 @@
 </div>
 <p dir="auto">Many services an AI agent should work with, such as a blog platform, a social network or a search API, have a good HTTP API and no MCP server. This repository closes that gap with one connector per service. Each connector is a single file with a list of tools and a <code class="notranslate">call</code> function, and it has no dependencies: every request goes through a <code class="notranslate">fetch</code> that the host hands it, so the host decides where it may connect. Run any connector locally over stdio with <code class="notranslate">npx</code>, or load the modules into your own MCP host. Your credentials stay with you: they come from your environment on each call, and a connector never stores or logs them.</p>
 <h2 dir="auto" id="see-it-run">See it run</h2>
-<p dir="auto">The <code class="notranslate">youtube</code> connector in <a href="https://github.com/modelcontextprotocol/inspector">MCP Inspector</a>, with its 16 tools and the description and fields of <code class="notranslate">upload_video</code>:</p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/wiroai/Wiro-Agent-Connectors/main/.github/assets/screenshots/inspector-youtube-tools.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Agent-Connectors/main/.github/assets/screenshots/inspector-youtube-tools.png" alt="MCP Inspector connected to the youtube connector: the list of its 16 tools, and Upload a video to YouTube open with its description and its video_url, title and description fields" width="820" style="max-width: 100%;"></a></p>
+<p dir="auto">The <code class="notranslate">youtube</code> connector in <a href="https://github.com/modelcontextprotocol/inspector">MCP Inspector</a>, with its tool list and the description and fields of <code class="notranslate">upload_video</code>:</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/wiroai/Wiro-Agent-Connectors/main/.github/assets/screenshots/inspector-youtube-tools.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Agent-Connectors/main/.github/assets/screenshots/inspector-youtube-tools.png" alt="MCP Inspector connected to the youtube connector: the list of its tools, and Upload a video to YouTube open with its description and its video_url, title and description fields" width="820" style="max-width: 100%;"></a></p>
 <p dir="auto">The <code class="notranslate">calendarific</code> connector answering a real call, <code class="notranslate">list_upcoming_holidays</code> for the United States, with the Calendarific API's own data:</p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/wiroai/Wiro-Agent-Connectors/main/.github/assets/screenshots/inspector-calendarific-call.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Agent-Connectors/main/.github/assets/screenshots/inspector-calendarific-call.png" alt="MCP Inspector after a call to list_upcoming_holidays of the calendarific connector for the US: 65 holidays from 2026-11-26 to 2026-12-25, Thanksgiving Day first, and the tools/call message answered OK" width="820" style="max-width: 100%;"></a></p>
 <h2 dir="auto" id="connectors">Connectors</h2>
@@ -211,7 +211,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/linkedin/README.md"><code class="notranslate">linkedin</code></a></td>
-<td><a href="https://www.linkedin.com">LinkedIn</a>: publish text, image, multi-image and article posts as a company Page or as the member, list, read and delete posts, and call the rest of the REST API</td>
+<td><a href="https://www.linkedin.com">LinkedIn</a>: publish text, image, multi-image, article and video posts as a company Page or as the member, list, read and delete posts, and call the rest of the REST API</td>
 <td>OAuth access token</td>
 <td>Available</td>
 </tr>
@@ -295,13 +295,13 @@
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/tiktok/README.md"><code class="notranslate">tiktok</code></a></td>
-<td><a href="https://www.tiktok.com">TikTok</a>: post videos up to 4 GB (chunked upload read by byte range, across calls, or pulled from a verified URL) and photo posts (from a verified URL), with the creator's privacy and interaction options checked first, follow each post's status, and read the creator's videos</td>
+<td><a href="https://www.tiktok.com">TikTok</a>: post videos up to 4 GB (chunked upload read by byte range, across calls, or pulled from a verified URL) and photo posts (from a verified URL) with the person's own choices, checked against TikTok's posting rules and the creator's options first, or send them to the creator's inbox as drafts; follow each post's status, and read the creator's videos</td>
 <td>OAuth access token</td>
 <td>Available</td>
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/tumblr/README.md"><code class="notranslate">tumblr</code></a></td>
-<td><a href="https://www.tumblr.com">Tumblr</a> blogs: posts with text, images with alt text, links and tags as drafts first, publishing, the queue and scheduling, edits, published posts with note counts, drafts and the queue, deletes, and the rest of the API v2</td>
+<td><a href="https://www.tumblr.com">Tumblr</a> blogs: posts with text, videos, images with alt text, links and tags as drafts first, publishing, the queue and scheduling, edits, published posts with note counts, drafts and the queue, deletes, and the rest of the API v2</td>
 <td>OAuth access token of your own Tumblr app</td>
 <td>Available</td>
 </tr>
@@ -325,7 +325,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/youtube/README.md"><code class="notranslate">youtube</code></a></td>
-<td><a href="https://www.youtube.com">YouTube</a> channels: upload videos and Shorts from a URL, publish or schedule them, edit their details and thumbnails, manage playlists, list and search videos, read Analytics reports, screen videos for ads, and call the rest of the YouTube APIs</td>
+<td><a href="https://www.youtube.com">YouTube</a> channels: upload videos and Shorts from a URL, publish or schedule them, edit their details, translations and thumbnails, add caption tracks, manage playlists, list and search videos, read Analytics reports, screen videos for ads, and call the rest of the YouTube APIs</td>
 <td>Google OAuth access token</td>
 <td>Available</td>
 </tr>
@@ -392,8 +392,8 @@
 </tr>
 <tr>
 <td><code class="notranslate">devto</code></td>
-<td><code class="notranslate">DEVTO_APIKEY</code></td>
-<td>dev.to → Settings → Extensions → DEV Community API Keys → Generate API Key.</td>
+<td><code class="notranslate">DEVTO_APIKEY</code>, optional <code class="notranslate">DEVTO_AIDISCLOSURE</code></td>
+<td>dev.to → Settings → Extensions → DEV Community API Keys → Generate API Key. <code class="notranslate">DEVTO_AIDISCLOSURE</code> set to <code class="notranslate">some_ai</code> or <code class="notranslate">fully_autonomous</code> gives every article that AI disclosure; <code class="notranslate">no_ai</code> gives it to a new article whose call names none; without it, each article gets its own.</td>
 </tr>
 <tr>
 <td><code class="notranslate">facebook-pages</code></td>
@@ -568,7 +568,7 @@
 <tr>
 <td><code class="notranslate">youtube</code></td>
 <td><code class="notranslate">YOUTUBE_ACCESS_TOKEN</code></td>
-<td>An OAuth access token with the scopes <code class="notranslate">https://www.googleapis.com/auth/youtube</code> and <code class="notranslate">https://www.googleapis.com/auth/yt-analytics.readonly</code>, from your own Google Cloud OAuth client (<a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/youtube/README.md">step by step</a>).</td>
+<td>An OAuth access token with the scopes <code class="notranslate">https://www.googleapis.com/auth/youtube</code>, <code class="notranslate">https://www.googleapis.com/auth/youtube.force-ssl</code> and <code class="notranslate">https://www.googleapis.com/auth/yt-analytics.readonly</code>, from your own Google Cloud OAuth client (<a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/youtube/README.md">step by step</a>).</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -1482,12 +1482,12 @@
 <tr>
 <td><code class="notranslate">create_draft_article</code></td>
 <td>create</td>
-<td>Saves an unpublished draft: title, Markdown body, up to 4 tags, cover image, canonical URL, series, organization, and the AI disclosure dev.to asks for. Nothing becomes public.</td>
+<td>Saves an unpublished draft: title, Markdown body, up to 4 tags, cover image, canonical URL, series, organization, and the AI disclosure dev.to asks for (the connection's setting, when it has one). Nothing becomes public.</td>
 </tr>
 <tr>
 <td><code class="notranslate">update_article</code></td>
 <td>update</td>
-<td>Publishes a draft, turns an article back into a draft, or changes its fields. Only the fields given change.</td>
+<td>Publishes a draft, turns an article back into a draft, or changes its fields. Only the fields given change, plus the AI disclosure when the connection's setting is <code class="notranslate">some_ai</code> or <code class="notranslate">fully_autonomous</code>.</td>
 </tr>
 <tr>
 <td><code class="notranslate">get_analytics</code></td>
@@ -1502,7 +1502,7 @@
 <tr>
 <td><code class="notranslate">api_request</code></td>
 <td>write</td>
-<td>A POST, PUT or DELETE to the dev.to API under <code class="notranslate">/api/</code>. Sent once, never retried.</td>
+<td>A POST, PUT or DELETE to the dev.to API under <code class="notranslate">/api/</code>. Sent once, never retried. With the AI disclosure setting at <code class="notranslate">some_ai</code> or <code class="notranslate">fully_autonomous</code>, it leaves articles to <code class="notranslate">create_draft_article</code> and <code class="notranslate">update_article</code>.</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -1782,7 +1782,7 @@
 <tr>
 <td><code class="notranslate">mutate</code></td>
 <td>write</td>
-<td>Creates, updates or removes resources in one atomic request (GoogleAdsService.Mutate), with optional partial failure and <code class="notranslate">validate_only</code>. Sent once, never retried.</td>
+<td>Creates, updates or removes resources in one atomic request (GoogleAdsService.Mutate), with optional partial failure and <code class="notranslate">validate_only</code>. Every new campaign needs <code class="notranslate">containsEuPoliticalAdvertising</code>. Sent once, never retried.</td>
 </tr>
 <tr>
 <td><code class="notranslate">upload_image_asset</code></td>
@@ -2630,7 +2630,17 @@
 <tr>
 <td><code class="notranslate">create_post</code></td>
 <td>create</td>
-<td>Publishes right away, as the Page or the member (<code class="notranslate">w_member_social</code>): text up to 3,000 characters, optionally up to 20 images (JPEG, PNG or GIF from public https URLs, with alt text) or an article card. Every image is uploaded before the post is made. Returns the post URN and link.</td>
+<td>Publishes right away, as the Page or the member (<code class="notranslate">w_member_social</code>): text up to 3,000 characters, optionally up to 20 images (JPEG, PNG or GIF from public https URLs, with alt text), an article card, or a video from <code class="notranslate">upload_video</code> once LinkedIn has processed it. Every image is uploaded before the post is made. Returns the post URN and link.</td>
+</tr>
+<tr>
+<td><code class="notranslate">upload_video</code></td>
+<td>create</td>
+<td>Uploads an MP4 video from a public https URL for a post by the Page or the member, through the Videos API in parts of about 4 MB, each read by byte range just before it is sent. A larger video takes several calls: pass <code class="notranslate">nextCursor</code> back as <code class="notranslate">cursor</code> until <code class="notranslate">done</code> is true. Returns the video URN and LinkedIn's status of it.</td>
+</tr>
+<tr>
+<td><code class="notranslate">get_video</code></td>
+<td>read</td>
+<td>A video's status (<code class="notranslate">WAITING_UPLOAD</code>, <code class="notranslate">PROCESSING</code>, <code class="notranslate">AVAILABLE</code> or <code class="notranslate">PROCESSING_FAILED</code> with the reason), owner, length and aspect ratio.</td>
 </tr>
 <tr>
 <td><code class="notranslate">delete_post</code></td>
@@ -3175,7 +3185,7 @@
 <tr>
 <td><code class="notranslate">create_video_pin</code></td>
 <td>create</td>
-<td>A video Pin: downloads the MP4 or MOV, uploads it to Pinterest, waits while it is processed, then creates the Pin with a cover image or a frame. When processing takes longer it returns the <code class="notranslate">media_id</code> to finish with later, without uploading again.</td>
+<td>A video Pin: downloads the MP4 or MOV, uploads it to Pinterest, waits while it is processed (up to 40 seconds into the call), then creates the Pin with a cover image or a frame (<code class="notranslate">done: true</code>). When processing takes longer it answers <code class="notranslate">done: false</code> with the <code class="notranslate">media_id</code>: a later call with <code class="notranslate">media_id</code> creates the Pin, without uploading again.</td>
 </tr>
 <tr>
 <td><code class="notranslate">create_board</code></td>
@@ -3952,22 +3962,32 @@
 <tr>
 <td><code class="notranslate">get_creator_info</code></td>
 <td>read</td>
-<td>What the creator can post right now: name, the privacy levels they may choose, whether comments, duets and stitches are off on their account, and the longest video they may post.</td>
+<td>What the creator can post right now, to show before a post: <code class="notranslate">canPost</code> (false, with why, when TikTok does not let the account post now), nickname, username and avatar, the privacy levels they may choose, whether comments, duets and stitches are off on their account, the longest video they may post, and TikTok's consent line (<code class="notranslate">consent</code>, <code class="notranslate">consentWithBrandedContent</code>).</td>
 </tr>
 <tr>
 <td><code class="notranslate">get_profile</code></td>
 <td>read</td>
-<td>Open id, union id, display name and avatar; profile and stats fields with the <code class="notranslate">user.info.profile</code> and <code class="notranslate">user.info.stats</code> scopes.</td>
+<td>Open id, union id, display name and avatar; profile and stats fields with the <code class="notranslate">user.info.profile</code> and <code class="notranslate">user.info.stats</code> scopes (a refusal names the fields that need them).</td>
 </tr>
 <tr>
 <td><code class="notranslate">post_video</code></td>
 <td>create</td>
-<td>One video from a public https URL, by FILE_UPLOAD (MP4, MOV or WebM up to 4 GB, read by byte range and sent in 10 MB chunks; while <code class="notranslate">done</code> is false, call again with <code class="notranslate">cursor</code> set to <code class="notranslate">nextCursor</code>) or PULL_FROM_URL (from a verified host), with a caption up to 2,200 characters, privacy level, interaction settings, cover frame and the branded-content and AI labels; or as an inbox draft (<code class="notranslate">MEDIA_UPLOAD</code>, the file only: the creator adds the caption and settings in the app). Waits a little for TikTok once the video is in, then returns the <code class="notranslate">publish_id</code>.</td>
+<td>Publishes one video from a public https URL, with what the person chose: <code class="notranslate">creator_nickname</code>, <code class="notranslate">privacy_level</code> (no default), <code class="notranslate">allow_comment</code>, <code class="notranslate">allow_duet</code>, <code class="notranslate">allow_stitch</code> (off unless set), the commercial-content disclosure, a caption up to 2,200 characters, cover frame and the AI label. Checked against the creator's info and the video's length first. By FILE_UPLOAD (MP4, MOV or WebM up to 4 GB, read by byte range and sent in 10 MB chunks; while <code class="notranslate">done</code> is false, call again with <code class="notranslate">cursor</code> set to <code class="notranslate">nextCursor</code>) or PULL_FROM_URL (from a verified host). Waits a little for TikTok once the video is in, then returns the <code class="notranslate">publish_id</code>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">send_video_to_inbox</code></td>
+<td>create</td>
+<td>Sends one video to the creator's TikTok inbox as a draft, the file only, by FILE_UPLOAD or PULL_FROM_URL as <code class="notranslate">post_video</code> does; publishes nothing (the creator adds the caption and settings in the app). Needs <code class="notranslate">video.upload</code>.</td>
 </tr>
 <tr>
 <td><code class="notranslate">post_photos</code></td>
 <td>create</td>
-<td>A photo post of 1 to 35 photos that TikTok downloads from their URLs, which must be on a domain or URL prefix verified for the app, with a title up to 90 characters, a description up to 4,000, cover, music and labels; or as an inbox draft with its title and description. Waits a little for TikTok, then returns the <code class="notranslate">publish_id</code>.</td>
+<td>Publishes a photo post of 1 to 35 photos that TikTok downloads from their URLs, which must be on a domain or URL prefix verified for the app, with what the person chose (<code class="notranslate">creator_nickname</code>, <code class="notranslate">privacy_level</code>, <code class="notranslate">allow_comment</code>, the commercial-content disclosure), a title up to 90 characters, a description up to 4,000, cover, music and the AI label. Waits a little for TikTok, then returns the <code class="notranslate">publish_id</code>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">send_photos_to_inbox</code></td>
+<td>create</td>
+<td>Sends a photo post to the creator's TikTok inbox as a draft, with its title and description; publishes nothing. Needs <code class="notranslate">video.upload</code>.</td>
 </tr>
 <tr>
 <td><code class="notranslate">get_post_status</code></td>
@@ -3992,7 +4012,7 @@
 <tr>
 <td><code class="notranslate">api_request</code></td>
 <td>write</td>
-<td>A POST under <code class="notranslate">/v2/</code> for the writes the tools above do not cover. Sent once, never retried.</td>
+<td>A POST under <code class="notranslate">/v2/</code> for the writes the tools above do not cover. Not to <code class="notranslate">/v2/post/publish/</code>, which only the posting tools reach. Sent once, never retried.</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -4025,7 +4045,7 @@
 <tr>
 <td><code class="notranslate">create_post</code></td>
 <td>create</td>
-<td>A post, as a draft by default: text in paragraphs, images with alt text (by URL, or downloaded and uploaded with <code class="notranslate">upload_images</code>), a link block, or Neue Post Format content blocks, with tags. <code class="notranslate">state</code> publishes it, queues it (at <code class="notranslate">publish_on</code> or the blog's queue times) or keeps it private.</td>
+<td>A post, as a draft by default: text in paragraphs, a video (<code class="notranslate">video_url</code>: a YouTube or Vimeo link it embeds, or an MP4 it downloads and uploads), images with alt text (by URL, or downloaded and uploaded with <code class="notranslate">upload_images</code>), a link block, or Neue Post Format content blocks, with tags. <code class="notranslate">state</code> publishes it, queues it (at <code class="notranslate">publish_on</code> or the blog's queue times) or keeps it private.</td>
 </tr>
 <tr>
 <td><code class="notranslate">update_post</code></td>
@@ -4078,7 +4098,7 @@
 <tr>
 <td><code class="notranslate">upload_media</code></td>
 <td>create</td>
-<td>Uploads one image, GIF or video from a public https URL with the chunked upload, adds alt text, waits a little for processing, and returns the <code class="notranslate">media_id</code> for later posts (with <code class="notranslate">ready: false</code> while X is still processing it). Nothing is posted. The way to post a video.</td>
+<td>Uploads one image, GIF or video from a public https URL with the chunked upload, in 4 MB segments read by byte range just before each is sent; a large video takes several calls (pass the latest <code class="notranslate">nextCursor</code> back as <code class="notranslate">cursor</code> until <code class="notranslate">done</code> is true). Adds alt text, waits a little for processing, and returns the <code class="notranslate">media_id</code> for later posts (with <code class="notranslate">ready: false</code> while X is still processing it). Nothing is posted. The way to post a video.</td>
 </tr>
 <tr>
 <td><code class="notranslate">get_media_status</code></td>
@@ -4317,7 +4337,7 @@
 <tr>
 <td><code class="notranslate">get_videos</code></td>
 <td>read</td>
-<td>Up to 50 videos in full: description, tags, category, languages, status, labels, statistics, thumbnail.</td>
+<td>Up to 50 videos in full: description, tags, category, languages and the languages of their translations, status, labels, statistics, thumbnail.</td>
 </tr>
 <tr>
 <td><code class="notranslate">search_videos</code></td>
@@ -4327,17 +4347,27 @@
 <tr>
 <td><code class="notranslate">upload_video</code></td>
 <td>create</td>
-<td>Uploads a video or Short from a public https URL with its details, visibility or scheduled release, audience setting and synthetic-media label, through the resumable upload, in parts read by byte range. A large video takes several calls: pass <code class="notranslate">nextCursor</code> back as <code class="notranslate">cursor</code> until <code class="notranslate">done</code> is true.</td>
+<td>Uploads a video or Short from a public https URL with its details, titles and descriptions in other languages, visibility or scheduled release, audience setting and synthetic-media label, through the resumable upload, in parts read by byte range. A large video takes several calls: pass <code class="notranslate">nextCursor</code> back as <code class="notranslate">cursor</code> until <code class="notranslate">done</code> is true.</td>
 </tr>
 <tr>
 <td><code class="notranslate">update_video</code></td>
 <td>update</td>
-<td>Changes a video's details or visibility (publish, unlist, schedule); the fields not given are kept.</td>
+<td>Changes a video's details, translations or visibility (publish, unlist, schedule); the fields and languages not given are kept.</td>
 </tr>
 <tr>
 <td><code class="notranslate">set_thumbnail</code></td>
 <td>update</td>
 <td>Sets a custom thumbnail from a JPEG or PNG URL (verified channels).</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_captions</code></td>
+<td>read</td>
+<td>A video's caption tracks: language, name, kind (standard, automatic, forced), draft, status (50 quota units).</td>
+</tr>
+<tr>
+<td><code class="notranslate">upload_caption</code></td>
+<td>create</td>
+<td>Adds a caption track in one language from a caption file's URL (SubRip, WebVTT, SubViewer, TTML or SCC), with an optional name (400 quota units a track).</td>
 </tr>
 <tr>
 <td><code class="notranslate">list_playlists</code></td>
