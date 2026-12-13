@@ -184,7 +184,7 @@
 </tr>
 <tr>
 <td>Upscaling</td>
-<td><a href="https://wiro.ai/models/wiro/image-restoration">Image Restoration</a>, <a href="https://wiro.ai/models/wiroai/flux-upscaler">Flux Upscaler</a></td>
+<td><a href="https://wiro.ai/models/wiro/image-restoration">Image Restoration</a>, <a href="https://wiro.ai/models/kandinskylab/kandinsky-imagesr-2-0">Kandinsky ImageSR 2.0</a></td>
 </tr>
 <tr>
 <td>Video</td>
@@ -192,7 +192,7 @@
 </tr>
 <tr>
 <td>Speech</td>
-<td><a href="https://wiro.ai/models/elevenlabs/eleven-v4">Eleven v4</a>, <a href="https://wiro.ai/models/elevenlabs/eleven-v4-turbo">Eleven v4 Turbo</a>, <a href="https://wiro.ai/models/google/gemini-3-1-tts">Gemini 3.1 Flash TTS</a>, <a href="https://wiro.ai/models/google/gemini-2-5-tts">Gemini 2.5 TTS</a>, <a href="https://wiro.ai/models/xiaomimimo/mimo-2-5-tts">MiMo 2.5 TTS</a></td>
+<td><a href="https://wiro.ai/models/elevenlabs/eleven-v4">Eleven v4</a>, <a href="https://wiro.ai/models/elevenlabs/eleven-v4-turbo">Eleven v4 Turbo</a>, <a href="https://wiro.ai/models/google/gemini-3-8-flash-tts">Gemini 3.8 Flash TTS</a>, <a href="https://wiro.ai/models/xiaomimimo/mimo-2-5-tts">MiMo 2.5 TTS</a></td>
 </tr>
 <tr>
 <td>Music</td>
@@ -290,7 +290,7 @@
 <ul dir="auto">
 <li>Requests go through Obsidian's <code class="notranslate">requestUrl</code>, which works on desktop and mobile. On desktop, the writing commands read the answer as a stream through Node's <code class="notranslate">https</code> module, so the text appears as it is written; the module is loaded only on desktop and only connects to <code class="notranslate">llm.wiro.ai</code>.</li>
 <li>A run is a <code class="notranslate">POST /Run/{owner}/{model}</code> request. The plugin polls <code class="notranslate">Task/Detail</code> every few seconds until the task reaches <code class="notranslate">task_postprocess_end</code>, checks that <code class="notranslate">pexit</code> is <code class="notranslate">"0"</code> and saves the output files.</li>
-<li>Required inputs you don't set get the defaults from the model's page, so a text-to-image or text-to-speech model needs only the prompt. Prices are worked out from the model's price table in the catalog and the options you set.</li>
+<li>Required inputs you don't set get the defaults from the model's page, so a text-to-image or text-to-speech model needs only the prompt. Prices are worked out from the model's price table in the catalog, the options you set and the defaults of the ones you leave.</li>
 <li>A model run gives up after 15 minutes and stops the task. A workflow is checked every few seconds for up to 45 minutes; <strong>Cancel</strong> stops waiting, and the run keeps its results in your Wiro AI dashboard.</li>
 <li>The key is read from Obsidian's keychain at run time and is never written to the vault. The plugin ships as one bundled <code class="notranslate">main.js</code> and loads no code from the network.</li>
 </ul>
