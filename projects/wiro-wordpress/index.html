@@ -93,7 +93,7 @@
 <span class="pl-en">define</span>( <span class="pl-s">'<span class="pl-s">WIRO_AI_API_SECRET</span>'</span>, <span class="pl-s">'<span class="pl-s">your-api-secret</span>'</span> ); <span class="pl-c">// Only for signature-based projects.</span></pre></div>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-WordPress/blob/main/.wordpress-org/screenshot-8.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-WordPress/main/.wordpress-org/screenshot-8.png" alt="Settings: a default model per task, defaults, a monthly limit and access" style="max-width: 100%;"></a></p>
 <h2 dir="auto" id="models">Models</h2>
-<p dir="auto">Every task has its own model menu. The recommended models come first; the rest of the menu is every model of the task's category in the Wiro AI catalog (or, for the LLM tasks, every gateway model with a listed token price), named by <code class="notranslate">owner/slug</code> with its price. Pick a default per task in the settings and change it for any request. When a model's maker shuts it down, a default picked in the settings moves to its replacement on that date: <code class="notranslate">openai/gpt-5-nano</code> to <code class="notranslate">openai/gpt-6-luna</code> and <code class="notranslate">openai/gpt-5-mini</code> to <code class="notranslate">openai/gpt-6-1-terra</code> (both shut down), from February 10, 2027 <code class="notranslate">openai/gpt-image-2</code> to <code class="notranslate">openai/gpt-image-2-6-sunburst</code> and <code class="notranslate">openai/gpt-image-2-custom</code> to <code class="notranslate">openai/gpt-image-2-6-sunburst-custom</code>, and from April 1, 2027 <code class="notranslate">openai/gpt-5-4-nano</code> to <code class="notranslate">openai/gpt-6-luna</code>.</p>
+<p dir="auto">Every task has its own model menu. The recommended models come first; the rest of the menu is every model of the task's category in the Wiro AI catalog (or, for the LLM tasks, every gateway model with a listed token price), named by <code class="notranslate">owner/slug</code> with its price. Pick a default per task in the settings and change it for any request. When a model shuts down, because its maker ends it or Wiro AI retires it, a default picked in the settings moves to its replacement on that date: <code class="notranslate">openai/gpt-5-nano</code> to <code class="notranslate">openai/gpt-6-luna</code> and <code class="notranslate">openai/gpt-5-mini</code> to <code class="notranslate">openai/gpt-6-1-terra</code> (both shut down), from December 14, 2026 <code class="notranslate">fireredteam/firered-image-edit</code> and <code class="notranslate">black-forest-labs/flux-1-fill-dev</code> to <code class="notranslate">fireredteam/firered-image-edit-1-1</code> and <code class="notranslate">wiroai/flux-upscaler</code> to <code class="notranslate">kandinskylab/kandinsky-imagesr-2-0</code>, from December 17, 2026 <code class="notranslate">google/gemini-3-1-tts</code> and <code class="notranslate">google/gemini-2-5-tts</code> to <code class="notranslate">google/gemini-3-8-flash-tts</code>, from February 10, 2027 <code class="notranslate">openai/gpt-image-2</code> to <code class="notranslate">openai/gpt-image-2-6-sunburst</code> and <code class="notranslate">openai/gpt-image-2-custom</code> to <code class="notranslate">openai/gpt-image-2-6-sunburst-custom</code>, and from April 1, 2027 <code class="notranslate">openai/gpt-5-4-nano</code> to <code class="notranslate">openai/gpt-6-luna</code>.</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -111,12 +111,12 @@
 <tr>
 <td>Edit with a prompt</td>
 <td><code class="notranslate">image-editing</code></td>
-<td><code class="notranslate">google/nano-banana-2-1</code> (default), <code class="notranslate">openai/gpt-image-2-6-sunburst</code>, <code class="notranslate">bytedance/seedream-v5-pro</code>, <code class="notranslate">google/nano-banana-pro</code>, <code class="notranslate">black-forest-labs/flux-2-pro</code>, <code class="notranslate">alibaba/qwen-image-3-0-pro</code>, <code class="notranslate">fireredteam/firered-image-edit</code></td>
+<td><code class="notranslate">google/nano-banana-2-1</code> (default), <code class="notranslate">openai/gpt-image-2-6-sunburst</code>, <code class="notranslate">bytedance/seedream-v5-pro</code>, <code class="notranslate">google/nano-banana-pro</code>, <code class="notranslate">black-forest-labs/flux-2-pro</code>, <code class="notranslate">alibaba/qwen-image-3-0-pro</code>, <code class="notranslate">fireredteam/firered-image-edit-1-1</code></td>
 </tr>
 <tr>
 <td>Upscale</td>
 <td><code class="notranslate">upscale</code></td>
-<td><code class="notranslate">xinntao/real-esrgan</code> (default), <code class="notranslate">wiro/image-restoration</code>, <code class="notranslate">wiroai/flux-upscaler</code></td>
+<td><code class="notranslate">xinntao/real-esrgan</code> (default), <code class="notranslate">wiro/image-restoration</code>, <code class="notranslate">kandinskylab/kandinsky-imagesr-2-0</code></td>
 </tr>
 <tr>
 <td>Remove the background</td>
@@ -126,7 +126,7 @@
 <tr>
 <td>Narration</td>
 <td><code class="notranslate">text-to-speech</code></td>
-<td><code class="notranslate">elevenlabs/eleven-v4-turbo</code> (default), <code class="notranslate">elevenlabs/eleven-v4</code>, <code class="notranslate">google/gemini-3-1-tts</code>, <code class="notranslate">wiro/kokoro-tts</code></td>
+<td><code class="notranslate">elevenlabs/eleven-v4-turbo</code> (default), <code class="notranslate">elevenlabs/eleven-v4</code>, <code class="notranslate">google/gemini-3-8-flash-tts</code>, <code class="notranslate">wiro/kokoro-tts</code></td>
 </tr>
 <tr>
 <td>Alt text</td>
