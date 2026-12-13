@@ -179,11 +179,11 @@ time, and throw <code class="notranslate">WiroError.validation</code> when a val
 <tbody>
 <tr>
 <td>Image</td>
-<td>FLUX.2 Pro, GPT Image 2, Nano Banana Pro, Seedream v4, Grok Imagine Image</td>
+<td>FLUX.2 Pro, GPT Image 2.6 Sunburst, Nano Banana Pro, Seedream v4, Grok Imagine Image</td>
 </tr>
 <tr>
 <td>Video</td>
-<td>Runway Gen-4.5, Seedance 2.0, Kling V3, Veo 3.1, Sora 2 Pro, Hailuo 2.3 Fast, Grok Imagine Video</td>
+<td>Runway Gen-4.5, Seedance 2.0, Kling V3, Veo 3.1, Hailuo 2.3 Fast, Grok Imagine Video</td>
 </tr>
 <tr>
 <td>Music</td>
@@ -209,9 +209,12 @@ time, and throw <code class="notranslate">WiroError.validation</code> when a val
 <span class="pl-kos">)</span></pre></div>
 <p dir="auto">Read the accepted parameters before running a model:</p>
 <div class="highlight highlight-source-swift" dir="auto"><pre class="notranslate"><span class="pl-k">let</span> <span class="pl-s1">schema</span> <span class="pl-c1">=</span> <span class="pl-k">try</span> <span class="pl-k">await</span> <span class="pl-s1">client</span><span class="pl-kos">.</span><span class="pl-en">getModelSchema</span><span class="pl-kos">(</span>
-    <span class="pl-en">WiroModelID</span><span class="pl-kos">(</span><span class="pl-s1">parsing</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">openai/sora-2</span><span class="pl-s">"</span><span class="pl-kos">)</span><span class="pl-c1">!</span>
+    <span class="pl-en">WiroModelID</span><span class="pl-kos">(</span><span class="pl-s1">parsing</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">google/veo3-1</span><span class="pl-s">"</span><span class="pl-kos">)</span><span class="pl-c1">!</span>
 <span class="pl-kos">)</span>
-<span class="pl-k">let</span> <span class="pl-s1">problems</span> <span class="pl-c1">=</span> <span class="pl-s1">schema</span><span class="pl-kos">.</span><span class="pl-en">validate</span><span class="pl-kos">(</span><span class="pl-kos">[</span><span class="pl-s">"</span><span class="pl-s">prompt</span><span class="pl-s">"</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">A cinematic mountain lake</span><span class="pl-s">"</span><span class="pl-kos">]</span><span class="pl-kos">)</span></pre></div>
+<span class="pl-k">let</span> <span class="pl-s1">problems</span> <span class="pl-c1">=</span> <span class="pl-s1">schema</span><span class="pl-kos">.</span><span class="pl-en">validate</span><span class="pl-kos">(</span><span class="pl-kos">[</span>
+    <span class="pl-s">"</span><span class="pl-s">prompt</span><span class="pl-s">"</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">A cinematic mountain lake</span><span class="pl-s">"</span><span class="pl-kos">,</span>
+    <span class="pl-s">"</span><span class="pl-s">durationSeconds</span><span class="pl-s">"</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">4</span><span class="pl-s">"</span><span class="pl-kos">,</span>
+<span class="pl-kos">]</span><span class="pl-kos">)</span></pre></div>
 <p dir="auto"><code class="notranslate">validate</code> returns human-readable problems and an empty array when the<br>
 parameters satisfy the schema.</p>
 <h2 dir="auto" id="polling-and-websocket-tracking">Polling and WebSocket tracking</h2>

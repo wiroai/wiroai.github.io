@@ -287,11 +287,11 @@ POST /api/chat                -&gt;  streamText(wiro(model))             -&gt;  
 <td>Chat</td>
 <td></td>
 <td>the Wiro LLM gateway</td>
-<td><code class="notranslate">openai/gpt-5-4-nano</code></td>
+<td><code class="notranslate">openai/gpt-6-luna</code></td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p dir="auto"><strong>Change model</strong> on any tool lists the other models of its categories with their prices. Links can open a tool on a model and a file: <code class="notranslate">/image?tab=edit&amp;model=openai/gpt-image-2&amp;image=https://...</code></p>
+<p dir="auto"><strong>Change model</strong> on any tool lists the other models of its categories with their prices. Links can open a tool on a model and a file: <code class="notranslate">/image?tab=edit&amp;model=openai/gpt-image-2-6-sunburst&amp;image=https://...</code></p>
 <h3 dir="auto" id="customize">Customize</h3>
 <ul dir="auto">
 <li><strong>Add a tool:</strong> add an entry to <code class="notranslate">TOOLS</code> in <code class="notranslate">lib/catalog/tools.ts</code> with its page, Wiro categories and default model. It shows up as a tab on that page.</li>
@@ -308,7 +308,7 @@ POST /api/chat                -&gt;  streamText(wiro(model))             -&gt;  
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-playground-model.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-playground-model.png" alt="A model in the Playground, with the form built from its inputs" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-video-progress.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-video-progress.png" alt="The Video page while a task runs" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-audio.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-audio.png" alt="The Audio page with a speech result" style="max-width: 100%;"></a></p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-chat.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-chat.png" alt="The Chat page with a Markdown table from GPT-5.4 Nano" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-chat.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-chat.png" alt="The Chat page with a Markdown table from a chat model" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-history.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-history.png" alt="The History page with three runs and their costs" style="max-width: 100%;"></a></p>
 <h2 dir="auto" id="development">Development</h2>
 <div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm run dev        <span class="pl-c"><span class="pl-c">#</span> dev server on http://localhost:3000</span>

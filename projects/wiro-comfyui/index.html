@@ -36,7 +36,7 @@
 <div align="center" dir="auto">
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/.github/assets/wiro-logo.png"><img src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/.github/assets/wiro-logo.png" alt="Wiro AI" width="240" style="max-width: 100%;"></a>
 <h2 dir="auto" id="wiro-ai-nodes-for-comfyui">Wiro AI Nodes for ComfyUI</h2>
-<p dir="auto">Run Wiro AI image, video, audio, 3D and LLM models inside ComfyUI: category nodes with model menus filled from the Wiro AI catalog of 1,000+ models, an LLM node, workflow runs, and ready nodes for Nano Banana Pro, GPT Image 2, Seedream 4.5, Veo 3.1, Kling 3, Seedance and ElevenLabs.</p>
+<p dir="auto">Run Wiro AI image, video, audio, 3D and LLM models inside ComfyUI: category nodes with model menus filled from the Wiro AI catalog of 1,000+ models, an LLM node, workflow runs, and ready nodes for Nano Banana Pro, GPT Image 2.6 Sunburst, Seedream 4.5, Veo 3.1, Kling 3, Seedance and ElevenLabs.</p>
 <p dir="auto"><a href="https://www.comfy.org/"><img loading="lazy" src="https://camo.githubusercontent.com/1815bab76a6f7e28b57572633313bd140622f2038009da9a458cb3a697a1eeeb/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f436f6d667955492d637573746f6d2532306e6f6465732d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="ComfyUI custom nodes" data-canonical-src="https://img.shields.io/badge/ComfyUI-custom%20nodes-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a> <a href="#install"><img loading="lazy" src="https://camo.githubusercontent.com/8c3e24d10449da674ff6068f011127bc0cd009828164a44fa6eb7104f1a95c06/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f507974686f6e2d332e31302532422d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="Python 3.10+" data-canonical-src="https://img.shields.io/badge/Python-3.10%2B-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a> <a href="https://github.com/wiroai/Wiro-ComfyUI/actions/workflows/tests.yml"><img loading="lazy" src="https://camo.githubusercontent.com/d9fbec603d32c58eb01e22e42503b33ba506bc1efd088cc32ce285e5d9982df4/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f616374696f6e732f776f726b666c6f772f7374617475732f7769726f61692f5769726f2d436f6d667955492f74657374732e796d6c3f6272616e63683d6d61696e267374796c653d666f722d7468652d626164676526636f6c6f723d313131313131266c6162656c3d7465737473" alt="Tests" data-canonical-src="https://img.shields.io/github/actions/workflow/status/wiroai/Wiro-ComfyUI/tests.yml?branch=main&amp;style=for-the-badge&amp;color=111111&amp;label=tests" style="max-width: 100%;"></a> <a href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/LICENSE"><img loading="lazy" src="https://camo.githubusercontent.com/9b0dcc545c9e697315b8d16f4363715f0cc54941456ba778cbc802bb0ef11275/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="License: MIT" data-canonical-src="https://img.shields.io/badge/license-MIT-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a></p>
 <p dir="auto"><a href="https://wiro.ai">Website</a> · <a href="https://wiro.ai/models">Models</a> · <a href="https://wiro.ai/docs">Docs</a> · <a href="https://wiro.ai/panel">Dashboard</a></p>
 <a target="_blank" rel="noopener noreferrer" href="https://camo.githubusercontent.com/2cdb68cf22da49334870e60185100f32bbb59a55eed68458643b856812daf255/68747470733a2f2f7769726f2e61692f696d616765732f6b6f616c612f616363656e742d68656176792d6b6f616c612e706e67"><img loading="lazy" src="https://camo.githubusercontent.com/2cdb68cf22da49334870e60185100f32bbb59a55eed68458643b856812daf255/68747470733a2f2f7769726f2e61692f696d616765732f6b6f616c612f616363656e742d68656176792d6b6f616c612e706e67" alt="Wiro AI koala mascot" width="60" data-canonical-src="https://wiro.ai/images/koala/accent-heavy-koala.png" style="max-width: 100%;"></a>
@@ -191,9 +191,9 @@
 <td>images, urls</td>
 </tr>
 <tr>
-<td><strong>Wiro GPT Image 2</strong></td>
-<td><a href="https://wiro.ai/models/openai/gpt-image-2">openai/gpt-image-2</a></td>
-<td>prompt, up to 16 input images, mask</td>
+<td><strong>Wiro GPT Image 2.6 Sunburst</strong></td>
+<td><a href="https://wiro.ai/models/openai/gpt-image-2-6-sunburst">openai/gpt-image-2-6-sunburst</a></td>
+<td>prompt, up to 16 input images, mask, markup image</td>
 <td>images, urls</td>
 </tr>
 <tr>
@@ -241,6 +241,7 @@
 </tbody>
 </table></markdown-accessiblity-table>
 <p dir="auto">The model nodes show each model's own settings (resolution, ratio, duration, voice and so on) as widgets, with the defaults and choices from its Wiro AI model page. All nodes live under <strong>Wiro AI</strong> in the node library; search for "Wiro".</p>
+<p dir="auto">The <strong>Wiro GPT Image 2</strong> node (<code class="notranslate">openai/gpt-image-2</code>) is deprecated: OpenAI shuts GPT Image 2 down on February 10, 2027. Workflows saved with it still open and run until then, but the node no longer shows up in the node search. Use <strong>Wiro GPT Image 2.6 Sunburst</strong> instead.</p>
 <h2 dir="auto" id="prices-on-the-node">Prices on the node</h2>
 <p dir="auto">Every Wiro node shows a price badge on its title bar, worked out in the browser from the model's pricing on Wiro AI for the settings you picked: <code class="notranslate">$0.006 per run</code>, <code class="notranslate">$0.039 per output file</code>, <code class="notranslate">~$0.0037</code> for 46 characters of speech, <code class="notranslate">~$0.0012 per run</code> for models priced by processing time, or the gateway's token prices on Wiro LLM. Models whose run reports its own price, such as from tokens or seconds of output, show <code class="notranslate">price set when the run ends</code>. After a run the badge shows what the task cost, as Wiro reported it (<code class="notranslate">paid $0.006</code>), until you change a setting. The ComfyUI console also logs each task with its ID, time and cost.</p>
 <h2 dir="auto" id="install">Install</h2>
@@ -299,7 +300,7 @@ python main.py</pre></div>
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/example_workflows/wiro_text_to_image.json">wiro_text_to_image.json</a></td>
-<td>Wiro API Key and Wiro GPT Image 2, saved with Save Image</td>
+<td>Wiro API Key and Wiro GPT Image 2.6 Sunburst, saved with Save Image</td>
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/example_workflows/wiro_run_model_llm_to_image.json">wiro_run_model_llm_to_image.json</a></td>
@@ -307,7 +308,7 @@ python main.py</pre></div>
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/example_workflows/wiro_image_to_video.json">wiro_image_to_video.json</a></td>
-<td>Wiro GPT Image 2 makes a still, Wiro Seedance 1 Pro Fast animates it, Save Video keeps the clip</td>
+<td>Wiro GPT Image 2.6 Sunburst makes a still, Wiro Seedance 1 Pro Fast animates it, Save Video keeps the clip</td>
 </tr>
 <tr>
 <td><a href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/example_workflows/wiro_speech_and_transcript.json">wiro_speech_and_transcript.json</a></td>
@@ -321,9 +322,9 @@ python main.py</pre></div>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/image_to_3d.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/image_to_3d.png" alt="Text to image, then image to 3D" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/llm.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/llm.png" alt="Wiro LLM writes a prompt and describes the result" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/run_workflow.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/run_workflow.png" alt="Wiro Run Workflow" style="max-width: 100%;"></a></p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/text_to_image.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/text_to_image.png" alt="Wiro GPT Image 2 with a Wiro API Key node" style="max-width: 100%;"></a></p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/run_model_llm_to_image.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/run_model_llm_to_image.png" alt="An LLM writes the prompt, then GPT Image 2 draws it" style="max-width: 100%;"></a></p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/image_to_video.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/image_to_video.png" alt="GPT Image 2 makes a still and Seedance animates it" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/text_to_image.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/text_to_image.png" alt="An image model node with a Wiro API Key node" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/run_model_llm_to_image.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/run_model_llm_to_image.png" alt="An LLM writes the prompt, then an image model draws it" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/image_to_video.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/image_to_video.png" alt="An image model makes a still and Seedance animates it" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-ComfyUI/blob/main/docs/screenshots/speech_and_transcript.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-ComfyUI/main/docs/screenshots/speech_and_transcript.png" alt="Eleven v4 speaks a line and Speech to Text transcribes it" style="max-width: 100%;"></a></p>
 <h2 dir="auto" id="wiro-run-model">Wiro Run Model</h2>
 <p dir="auto"><strong>model</strong> is the slug from the model's page: <code class="notranslate">https://wiro.ai/models/google/nano-banana-pro</code> becomes <code class="notranslate">google/nano-banana-pro</code>. Pasting the whole URL works too.</p>
