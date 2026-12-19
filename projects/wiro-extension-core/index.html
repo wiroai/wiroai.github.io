@@ -36,7 +36,7 @@
 <div align="center" dir="auto">
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/wiroai/Wiro-Extension-Core/main/.github/assets/wiro-logo.png"><img src="https://raw.githubusercontent.com/wiroai/Wiro-Extension-Core/main/.github/assets/wiro-logo.png" alt="Wiro AI" width="240" style="max-width: 100%;"></a>
 <h2 dir="auto" id="wiro-extension-core-shared-code-of-the-wiro-ai-browser-extensions">Wiro Extension Core: Shared Code of the Wiro AI Browser Extensions</h2>
-<p dir="auto">Sign-in, the Wiro MCP client, the right-click action catalog, the model gateway, pricing and the panel UI, shared by the Wiro AI extensions for Chrome, Edge, Opera, Whale, Firefox and Safari.</p>
+<p dir="auto">Sign-in, the Wiro API client, the right-click action catalog, the model gateway, pricing and the panel UI, shared by the Wiro AI extensions for Chrome, Edge, Opera, Whale, Firefox and Safari.</p>
 <p dir="auto"><strong><a href="https://chromewebstore.google.com/detail/wiro-ai-tools-for-images/cehkhdmppbnfeahegjjkdhangjelehab">Install Chrome Extension</a></strong> · <strong><a href="https://microsoftedge.microsoft.com/addons/detail/wiro-ai-tools-for-images/obkibkhehpojlejdoinhlmoofalgaddg">Install Edge Add-on</a></strong> · <strong><a href="https://addons.mozilla.org/firefox/addon/wiro-ai/">Install Firefox Add-on</a></strong> · <strong><a href="https://store.whale.naver.com/detail/elgobhnkemhlhfakdmpijbknhehnkgle">Install on Naver Whale</a></strong></p>
 <p dir="auto"><a href="https://github.com/wiroai/Wiro-Extension-Core/blob/main/tsconfig.json"><img loading="lazy" src="https://camo.githubusercontent.com/9072f21c1334a7d6c2dbed432de2c2dbde32ad6db27420ecf38fd2ae31236d0c/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f547970655363726970742d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="TypeScript" data-canonical-src="https://img.shields.io/badge/TypeScript-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a> <a href="https://github.com/wiroai/Wiro-Extension-Core/blob/main/src/ui"><img loading="lazy" src="https://camo.githubusercontent.com/7a6751d06b0b6b9cfe6fdfb671b9ffdf164550fab8a14d5add3f4fa8734b72c8/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f55492d5072656163742d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="Preact" data-canonical-src="https://img.shields.io/badge/UI-Preact-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a> <a href="https://github.com/wiroai/Wiro-Extension-Core/blob/main/test"><img loading="lazy" src="https://camo.githubusercontent.com/f1a6c94564518a9e5fd7e8839dee096abcb11ffba0023ce9d1652c0e34371a3b/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f746573746564253230776974682d5669746573742d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="Tested with Vitest" data-canonical-src="https://img.shields.io/badge/tested%20with-Vitest-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a> <a href="https://github.com/wiroai/Wiro-Extension-Core/blob/main/LICENSE"><img loading="lazy" src="https://camo.githubusercontent.com/9b0dcc545c9e697315b8d16f4363715f0cc54941456ba778cbc802bb0ef11275/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d3131313131313f7374796c653d666f722d7468652d626164676526636f6c6f723d313131313131" alt="License: MIT" data-canonical-src="https://img.shields.io/badge/license-MIT-111111?style=for-the-badge&amp;color=111111" style="max-width: 100%;"></a></p>
 <p dir="auto"><a href="https://wiro.ai">Website</a> · <a href="https://wiro.ai/models">Models</a> · <a href="https://wiro.ai/docs">Docs</a> · <a href="https://wiro.ai/panel">Dashboard</a></p>
@@ -89,11 +89,11 @@
 <p dir="auto">Install Wiro AI from the <a href="https://chromewebstore.google.com/detail/wiro-ai-tools-for-images/cehkhdmppbnfeahegjjkdhangjelehab">Chrome Web Store</a> (Chrome, Brave, Vivaldi, Arc), <a href="https://microsoftedge.microsoft.com/addons/detail/wiro-ai-tools-for-images/obkibkhehpojlejdoinhlmoofalgaddg">Microsoft Edge Add-ons</a> (Edge), the <a href="https://store.whale.naver.com/detail/elgobhnkemhlhfakdmpijbknhehnkgle">Naver Whale Store</a> (Whale) or <a href="https://addons.mozilla.org/firefox/addon/wiro-ai/">Firefox Add-ons</a> (Firefox).</p>
 <h2 dir="auto" id="what-is-inside">What is inside</h2>
 <ul dir="auto">
-<li><code class="notranslate">src/auth</code>: sign-in with a Wiro account through the OAuth 2.1 server at <code class="notranslate">mcp.wiro.ai</code> (PKCE, refresh, revoke). No API key in the browser.</li>
-<li><code class="notranslate">src/mcp</code>, <code class="notranslate">src/wiro</code>: a small client for the stateless MCP endpoint <code class="notranslate">https://mcp.wiro.ai/v1</code> and the Wiro tools the extension uses.</li>
+<li><code class="notranslate">src/auth</code>: sign-in with a Wiro account through Wiro's OAuth 2.1 server at <code class="notranslate">api.wiro.ai</code> (PKCE, refresh, revoke). No API key in the browser.</li>
+<li><code class="notranslate">src/wiro</code>: a small client for the Wiro API (<code class="notranslate">https://api.wiro.ai/v1</code>): models, runs, tasks, the wallet, Studio and result reports.</li>
 <li><code class="notranslate">src/catalog</code>: the right-click actions. Every action points at Wiro model categories, never at fixed models, and the models come live from each category. The extension ships with a built-in action list and uses the one on wiro.ai when that loads.</li>
 <li><code class="notranslate">src/gateway</code>: maps one set of inputs (the clicked file, the prompt, length, quality, shape) onto each model's own parameter names, so every model in a category works with the same panel.</li>
-<li><code class="notranslate">src/pricing</code>: the price on the run button, worked out from the model's price rows the way Wiro bills a run, or from its price summary.</li>
+<li><code class="notranslate">src/pricing</code>: the price on the run button, worked out from the model's price rows the way Wiro bills a run, or from its price summary. A build sold through an app store shows prices and the balance in Wiro credits (1 credit = $0.01).</li>
 <li><code class="notranslate">src/ui</code>: the panel (Preact). The browser repos show it in a side panel, a sidebar, a popup or a tab.</li>
 <li><code class="notranslate">src/platform.ts</code>: the interface each browser implements.</li>
 </ul>
@@ -103,7 +103,7 @@
 <li>The action's categories load their models live from Wiro, sorted by price, popularity or date.</li>
 <li>The gateway fills the chosen model's parameters from the shared inputs and asks only for what is still missing.</li>
 <li>The panel shows the price for the settings chosen, before the run.</li>
-<li>The run goes through the Wiro MCP server; the panel follows it and shows the result, which you can download, copy or keep in the tray.</li>
+<li>The run goes straight to the Wiro API, once; the panel follows the task until it ends and shows the result, which you can download, copy, keep in the tray or report to Wiro.</li>
 </ol>
 <h2 dir="auto" id="platform-adapter">Platform adapter</h2>
 <p dir="auto">A browser repo implements <code class="notranslate">Platform</code> from <code class="notranslate">src/platform.ts</code>:</p>
@@ -132,8 +132,12 @@
 <td>opens a link in a new tab</td>
 </tr>
 <tr>
-<td><code class="notranslate">name</code>, <code class="notranslate">version</code>, <code class="notranslate">clientName</code></td>
-<td>the browser, the extension version and the name shown on the Wiro consent page</td>
+<td><code class="notranslate">name</code>, <code class="notranslate">version</code>, <code class="notranslate">clientId</code></td>
+<td>the browser, the extension version and the build's OAuth client id; Wiro shows the build's name on its consent page</td>
+</tr>
+<tr>
+<td><code class="notranslate">store</code></td>
+<td>optional: the app's in-app purchases, for a build sold through an app store. The panel then counts in Wiro credits and sells them in the app</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -142,7 +146,7 @@
 <div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm install
 npm <span class="pl-c1">test</span>
 npm run typecheck</pre></div>
-<p dir="auto"><code class="notranslate">test/harness/</code> renders the panel in headless Chrome against a local stand-in for the Wiro MCP server, using Wiro's public model catalog, and saves a screenshot per step. Usage is at the top of <code class="notranslate">drive.mjs</code> and <code class="notranslate">mock-mcp.mjs</code>.</p>
+<p dir="auto"><code class="notranslate">test/harness/</code> renders the panel in Playwright's headless Chromium shell against a local stand-in for the Wiro API, using Wiro's public model catalog, and saves a screenshot per step. Usage is at the top of <code class="notranslate">drive.mjs</code> and <code class="notranslate">mock-api.mjs</code>.</p>
 <h2 dir="auto" id="more-from-wiro-ai">More from Wiro AI</h2>
 <markdown-accessiblity-table><table role="table">
 <thead>

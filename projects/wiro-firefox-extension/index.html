@@ -111,7 +111,7 @@ npm run lint</pre></div>
 <p dir="auto">The add-on is then in <code class="notranslate">dist/</code>; <code class="notranslate">npm run package</code> zips it into <code class="notranslate">web-ext-artifacts/</code>.</p>
 <p dir="auto">After a core change: <code class="notranslate">git -C core pull origin main</code>, rebuild, and commit the new <code class="notranslate">core</code> pointer.</p>
 <h2 dir="auto" id="how-it-is-built">How it is built</h2>
-<p dir="auto">The shared code (sign-in, MCP client, actions, model gateway, pricing and the panel UI) lives in <a href="https://github.com/wiroai/Wiro-Extension-Core">Wiro-Extension-Core</a>, included here as the <code class="notranslate">core/</code> submodule. This repo adds the Firefox parts:</p>
+<p dir="auto">The shared code (sign-in, the Wiro API client, actions, model gateway, pricing and the panel UI) lives in <a href="https://github.com/wiroai/Wiro-Extension-Core">Wiro-Extension-Core</a>, included here as the <code class="notranslate">core/</code> submodule. This repo adds the Firefox parts:</p>
 <ul dir="auto">
 <li><code class="notranslate">src/platform.ts</code>: storage, the sign-in window (<code class="notranslate">browser.identity.launchWebAuthFlow</code>) and tabs.</li>
 <li><code class="notranslate">src/background.ts</code>: the background page. It builds the right-click menus and opens the sidebar on a click; the toolbar button toggles the sidebar.</li>
@@ -119,7 +119,8 @@ npm run lint</pre></div>
 <li><code class="notranslate">manifest.json</code>: Manifest V3 with <code class="notranslate">sidebar_action</code>, desktop Firefox 140 and later.</li>
 </ul>
 <h2 dir="auto" id="sign-in">Sign-in</h2>
-<p dir="auto">Sign-in uses the Wiro OAuth server at <code class="notranslate">mcp.wiro.ai</code> (PKCE, no API key in the browser). Firefox catches the loopback redirect <code class="notranslate">http://127.0.0.1/mozoauth2/&lt;id&gt;</code>, where <code class="notranslate">&lt;id&gt;</code> comes from <code class="notranslate">identity.getRedirectURL()</code>.</p>
+<p dir="auto">Sign-in uses Wiro's OAuth 2.1 server on <code class="notranslate">api.wiro.ai</code> (PKCE, no API key in the browser) with the add-on's own OAuth client, <code class="notranslate">wiro-extension-firefox</code>, and the add-on then calls the Wiro API (<code class="notranslate">https://api.wiro.ai/v1</code>) directly. Firefox catches the loopback redirect <code class="notranslate">http://127.0.0.1/mozoauth2/&lt;id&gt;</code>, where <code class="notranslate">&lt;id&gt;</code> comes from <code class="notranslate">identity.getRedirectURL()</code>.</p>
+<p dir="auto">Version 0.2.0 asks everyone to sign in once more: the sign-in of earlier versions is ended and removed.</p>
 <h2 dir="auto" id="notes-for-the-addonsmozillaorg-review">Notes for the addons.mozilla.org review</h2>
 <div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm run package</pre></div>
 <p dir="auto">This writes the zip to <code class="notranslate">web-ext-artifacts/</code>. The bundle is made with esbuild, so the review also gets the source: this repo with the <code class="notranslate">core/</code> submodule checked out, <code class="notranslate">package-lock.json</code> included, and the build steps above.</p>
