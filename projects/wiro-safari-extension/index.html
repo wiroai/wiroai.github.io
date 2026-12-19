@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wiroai">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Wiro-Safari-Extension", "description": "Wiro AI extension for Safari on the Mac: right-click any image, video, audio clip, text or page to run Wiro AI models.", "codeRepository": "https://github.com/wiroai/Wiro-Safari-Extension", "url": "https://wiroai.github.io/projects/wiro-safari-extension/", "programmingLanguage": "TypeScript", "license": "https://api.github.com/licenses/mit", "author": {"@type": "Organization", "name": "Wiro AI", "url": "https://wiro.ai"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Wiro-Safari-Extension", "description": "Wiro AI extension for Safari on the Mac: right-click any image, video, audio clip, text or page to run Wiro AI models.", "codeRepository": "https://github.com/wiroai/Wiro-Safari-Extension", "url": "https://wiroai.github.io/projects/wiro-safari-extension/", "programmingLanguage": "Swift", "license": "https://api.github.com/licenses/mit", "author": {"@type": "Organization", "name": "Wiro AI", "url": "https://wiro.ai"}}</script>
 </head>
 <body>
 <header class="top">
@@ -98,11 +98,12 @@
 <h2 dir="auto" id="how-safari-differs">How Safari differs</h2>
 <ul dir="auto">
 <li><strong>No side panel.</strong> The toolbar button opens the panel as a popup. A right-click opens the panel in a tab (a second click reuses that tab), because Safari's popup closes as soon as focus moves.</li>
-<li><strong>No identity API.</strong> Apple's guidance is to start the OAuth flow in a new tab. The sign-in opens wiro.ai in a tab; wiro.ai sends the browser back to <code class="notranslate">https://wiro.ai/extension/callback</code>; the callback content script hands that address to the background, which checks it and trades the one-time code for tokens (PKCE, the verifier never leaves the extension), then closes the tab. The panel follows the sign-in through storage.</li>
+<li><strong>No identity API.</strong> Apple's guidance is to start the OAuth flow in a new tab. The sign-in opens Wiro's sign-in page in a tab; Wiro sends the browser back to <code class="notranslate">https://wiro.ai/extension/callback</code>; the callback content script hands that address to the background, which checks it and trades the one-time code for tokens (PKCE, the verifier never leaves the extension), then closes the tab. The panel follows the sign-in through storage. Sign-in uses Wiro's OAuth 2.1 server on <code class="notranslate">api.wiro.ai</code> with the extension's own OAuth client, <code class="notranslate">wiro-extension-safari</code>, and the extension then calls the Wiro API (<code class="notranslate">https://api.wiro.ai/v1</code>) directly. Version 0.2.0 asks everyone to sign in once more: the sign-in of earlier versions is ended and removed.</li>
+<li><strong>Credits from the App Store.</strong> The Wiro AI app sells Wiro credit through the App Store. The panel shows prices and the balance in credits (1 credit = $0.01), Get credits opens the app's purchase window, and the extension hands each purchase to Wiro, which adds the credit to the signed-in account. Links to the wallet and run history on wiro.ai are left out.</li>
 <li><strong>On the Mac.</strong> Safari on iOS has no right-click menus for extensions.</li>
 </ul>
 <h2 dir="auto" id="install">Install</h2>
-<p dir="auto">Wiro AI for Safari is not on the Mac App Store: build it from this repository and run it on your Mac, as below. In Chrome, Brave, Vivaldi or Arc, install Wiro AI from the <a href="https://chromewebstore.google.com/detail/wiro-ai-tools-for-images/cehkhdmppbnfeahegjjkdhangjelehab">Chrome Web Store</a>; in Edge, from <a href="https://microsoftedge.microsoft.com/addons/detail/wiro-ai-tools-for-images/obkibkhehpojlejdoinhlmoofalgaddg">Microsoft Edge Add-ons</a>; in Whale, from the <a href="https://store.whale.naver.com/detail/elgobhnkemhlhfakdmpijbknhehnkgle">Naver Whale Store</a>; in Firefox, from <a href="https://addons.mozilla.org/firefox/addon/wiro-ai/">Firefox Add-ons</a>.</p>
+<p dir="auto">Wiro AI for Safari comes inside the Wiro AI app for the Mac, which sells Wiro credit through the App Store. To run it from source, build it from this repository on your Mac, as below. In Chrome, Brave, Vivaldi or Arc, install Wiro AI from the <a href="https://chromewebstore.google.com/detail/wiro-ai-tools-for-images/cehkhdmppbnfeahegjjkdhangjelehab">Chrome Web Store</a>; in Edge, from <a href="https://microsoftedge.microsoft.com/addons/detail/wiro-ai-tools-for-images/obkibkhehpojlejdoinhlmoofalgaddg">Microsoft Edge Add-ons</a>; in Whale, from the <a href="https://store.whale.naver.com/detail/elgobhnkemhlhfakdmpijbknhehnkgle">Naver Whale Store</a>; in Firefox, from <a href="https://addons.mozilla.org/firefox/addon/wiro-ai/">Firefox Add-ons</a>.</p>
 <h2 dir="auto" id="build">Build</h2>
 <p dir="auto">Requirements: macOS with Xcode, Node.js 22 or newer and npm 10 or newer.</p>
 <div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">git clone --recurse-submodules https://github.com/wiroai/Wiro-Safari-Extension.git
@@ -115,9 +116,9 @@ npm run xcode</pre></div>
 <p dir="auto"><code class="notranslate">npm run xcode</code> builds the app without signing, as a compile check. To run it, open <code class="notranslate">xcode/Wiro/Wiro.xcodeproj</code>, choose your team under Signing &amp; Capabilities for both targets, and run the Wiro scheme. Then turn the extension on in Safari Settings &gt; Extensions. A build signed only for development needs Develop &gt; Allow Unsigned Extensions (show the Develop menu under Settings &gt; Advanced).</p>
 <p dir="auto">After a core change: <code class="notranslate">git -C core pull origin main</code>, rebuild, and commit the new <code class="notranslate">core</code> pointer. After adding a file to <code class="notranslate">dist/</code>, add it to the extension target in Xcode as well.</p>
 <h2 dir="auto" id="how-it-is-built">How it is built</h2>
-<p dir="auto">The shared code (sign-in, MCP client, actions, model gateway, pricing and the panel UI) lives in <a href="https://github.com/wiroai/Wiro-Extension-Core">Wiro-Extension-Core</a>, included here as the <code class="notranslate">core/</code> submodule. This repo adds the Safari parts:</p>
+<p dir="auto">The shared code (sign-in, the Wiro API client, actions, model gateway, pricing and the panel UI) lives in <a href="https://github.com/wiroai/Wiro-Extension-Core">Wiro-Extension-Core</a>, included here as the <code class="notranslate">core/</code> submodule. This repo adds the Safari parts:</p>
 <ul dir="auto">
-<li><code class="notranslate">src/platform.ts</code>: storage and tabs for the core.</li>
+<li><code class="notranslate">src/platform.ts</code>: storage, tabs and the app's App Store purchases for the core. It asks the app through native messaging: <code class="notranslate">store.open</code> opens the purchase window, <code class="notranslate">store.pending</code> lists the purchases Wiro has not confirmed yet, and <code class="notranslate">store.finish</code> closes the ones Wiro took.</li>
 <li><code class="notranslate">src/background.ts</code>: the background page (non-persistent; Safari did not always start a service worker at launch, and it keeps no right-click menus across a restart). It builds the right-click menus each time it starts, opens the panel for a click and finishes the sign-in.</li>
 <li><code class="notranslate">src/callback.ts</code>: a content script that runs only on <code class="notranslate">https://wiro.ai/extension/callback</code>.</li>
 <li><code class="notranslate">src/panel.ts</code>, <code class="notranslate">public/panel.html</code>: the panel, shown as the toolbar popup and in a tab.</li>
@@ -125,7 +126,7 @@ npm run xcode</pre></div>
 <li><code class="notranslate">xcode/Wiro/</code>: the macOS app that carries the extension, made with <code class="notranslate">xcrun safari-web-extension-converter</code>. Its extension target points at the files in <code class="notranslate">dist/</code>.</li>
 </ul>
 <h2 dir="auto" id="mac-app-store">Mac App Store</h2>
-<p dir="auto">Shipping the app on the Mac App Store needs an Apple Developer Program membership. In Xcode, choose Product &gt; Archive, then upload to App Store Connect. The bundle identifiers are <code class="notranslate">ai.wiro.safari</code> (app) and <code class="notranslate">ai.wiro.safari.Extension</code> (extension).</p>
+<p dir="auto">Shipping the app on the Mac App Store needs an Apple Developer Program membership. The app sells Wiro credit as in-app purchases. In Xcode, choose Product &gt; Archive, then upload to App Store Connect. The bundle identifiers are <code class="notranslate">ai.wiro.safari</code> (app) and <code class="notranslate">ai.wiro.safari.Extension</code> (extension).</p>
 <h2 dir="auto" id="permissions">Permissions</h2>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -142,6 +143,10 @@ npm run xcode</pre></div>
 <tr>
 <td><code class="notranslate">storage</code></td>
 <td>the sign-in tokens, the tray, run history and the last model picked per action</td>
+</tr>
+<tr>
+<td><code class="notranslate">nativeMessaging</code></td>
+<td>asking the Wiro AI app for its App Store purchases of Wiro credit</td>
 </tr>
 <tr>
 <td>content script on <code class="notranslate">https://wiro.ai/extension/callback*</code></td>

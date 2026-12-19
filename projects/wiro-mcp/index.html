@@ -236,6 +236,10 @@ WIRO_API_SECRET=your-api-secret
 <td>Browse curated models grouped by category, no parameters needed</td>
 </tr>
 <tr>
+<td><code class="notranslate">list_model_changes</code></td>
+<td>Scheduled and recent model price changes (each price before and after, and when), and the models being retired, with the model to use instead</td>
+</tr>
+<tr>
 <td><code class="notranslate">run_model</code></td>
 <td>Run any model, waiting up to 45s by default (up to an hour with <code class="notranslate">timeout_seconds</code>) before it returns a recoverable task token</td>
 </tr>
@@ -272,6 +276,47 @@ WIRO_API_SECRET=your-api-secret
 <p dir="auto">For long generations, <code class="notranslate">run_model</code> returns the existing task ID and token when its<br>
 wait budget expires. The assistant must continue with <code class="notranslate">wait_for_task</code>; retrying<br>
 <code class="notranslate">run_model</code> creates a separate billable task.</p>
+<h3 dir="auto" id="pii-protection">PII Protection</h3>
+<p dir="auto"><code class="notranslate">run_model</code> (text models, and models whose form has a textarea, such as an image<br>
+model's prompt) and <code class="notranslate">send_agent_message</code> take <code class="notranslate">pii_protection</code>, one of four<br>
+levels. Personal data in the text, such as names, email addresses, phone numbers,<br>
+ID and card numbers and addresses, is hidden from the AI model at every level but<br>
+<code class="notranslate">"off"</code>: the model reads a placeholder such as <code class="notranslate">[PERSON_1]</code> for each value.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Level</th>
+<th>The AI model sees</th>
+<th>Wiro keeps the values</th>
+<th>What you read back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">"off"</code></td>
+<td>the text as typed</td>
+<td>no values to keep</td>
+<td>the text as typed</td>
+</tr>
+<tr>
+<td><code class="notranslate">"ai"</code></td>
+<td>placeholders</td>
+<td>yes</td>
+<td>the real values</td>
+</tr>
+<tr>
+<td><code class="notranslate">"client"</code>, <code class="notranslate">"live"</code></td>
+<td>placeholders</td>
+<td>no</td>
+<td>placeholders; the result's note lists each one with its value once</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Files and attachments are not checked. Left out, a run is a plain run and a message<br>
+follows the agent's own starting level; a level below the lowest one the agent<br>
+allows is raised to it. Send it on every turn of a chat: a protected turn that ended<br>
+with tool calls is continued at the same level, as its <code class="notranslate">nextAction</code> shows, so the<br>
+tool outputs are hidden from the model too.</p>
 <h3 dir="auto" id="workflows">Workflows</h3>
 <p dir="auto">A workflow chains models and built-in utility steps into one graph with its own<br>
 inputs and outputs. Every model step is charged like a normal model run when it<br>
@@ -409,11 +454,11 @@ in AI usage each month; after that, they use your Wiro balance.</p>
 </tr>
 <tr>
 <td><code class="notranslate">deploy_agent</code></td>
-<td>Deploy an agent from a template or build one from skills, on the Starter, Pro or Max plan; shows the plan's price, the wallet it charges and the other plans' prices, and asks before charging</td>
+<td>Deploy an agent from a template or build one from skills, on the Starter, Pro or Max plan; shows the plan's price, the wallet it charges and the other plans' prices, and asks before charging; can choose connectors to connect after the deploy</td>
 </tr>
 <tr>
 <td><code class="notranslate">list_my_agents</code></td>
-<td>List your agents with their status, plan, included AI usage and what they spent this month</td>
+<td>List your agents with their status, plan, included AI usage, what they spent this month and the connectors chosen when they were built</td>
 </tr>
 <tr>
 <td><code class="notranslate">get_my_agent</code></td>
@@ -515,15 +560,16 @@ is answered there, by a reply in that chat; <code class="notranslate">answer_age
 <p dir="auto">Spend Limits cap what a workspace spends in a month or a day, in USD, and Model Access<br>
 rules allow or block models by category or one by one. Each covers the whole wallet, one<br>
 team member, one API key, one way in (the dashboard, the API, MCP, the LLM gateway, the<br>
-browser extensions, agents, Studio, the Workflow Agent or workflows) or one agent, and every<br>
-limit and rule that applies to a run must allow it. Work they refuse never runs and is never<br>
-charged: error code 93 for a spend limit, 92 for a Model Access rule. Studio's and the<br>
-Workflow Agent's chat model follows your rules too, like the models Studio runs, and an<br>
-agent's own rule also covers the chat model it answers with and its built-in voice. This<br>
-server names itself to Wiro, so the models a local install runs count as MCP, like the<br>
-hosted server's. Messages to Studio and the Workflow Agent count as Studio and the Workflow<br>
-Agent, with the models Studio runs for them, and workflow runs as workflows, whichever way<br>
-they come in.</p>
+browser extensions, Wiro's apps, agents, Studio, the Workflow Agent or workflows) or one<br>
+agent, and every limit and rule that applies to a run must allow it. Work they refuse never<br>
+runs and is never charged: error code 93 for a spend limit, 92 for a Model Access rule.<br>
+Studio's and the Workflow Agent's chat model follows your rules too, like the models Studio<br>
+runs, and an agent's own rule also covers the chat model it answers with and its built-in<br>
+voice. This server names itself to Wiro, so the models a local install runs count as MCP,<br>
+like the hosted server's. Wiro's own apps, such as Wiro Translate, have a way in of their<br>
+own. Messages to Studio and the Workflow Agent count as Studio and the<br>
+Workflow Agent, with the models Studio runs for them, and workflow runs as workflows,<br>
+whichever way they come in.</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>

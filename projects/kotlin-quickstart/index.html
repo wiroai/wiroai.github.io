@@ -70,76 +70,84 @@ images with FLUX.2 Pro.</p>
 <h2 dir="auto" id="installation">Installation</h2>
 <p dir="auto">The first public artifact has not been published to Maven Central yet. To<br>
 validate a local build:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./gradlew :wirokit:publishToMavenLocal</pre></div>
+<pre lang="shell" class="notranslate"><code class="notranslate">./gradlew :wirokit:publishToMavenLocal
+</code></pre>
 <p dir="auto">Add <code class="notranslate">mavenLocal()</code> before <code class="notranslate">mavenCentral()</code> in the consuming project, then use<br>
 the release candidate coordinates:</p>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate">repositories {
+<pre lang="kotlin" class="notranslate"><code class="notranslate">repositories {
     mavenLocal()
     mavenCentral()
-}</pre></div>
+}
+</code></pre>
 <p dir="auto">After the first Maven Central release, remove <code class="notranslate">mavenLocal()</code> and use one of the<br>
 following dependency declarations.</p>
 <h3 dir="auto" id="gradle-version-catalog">Gradle (version catalog)</h3>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> libs.versions.toml</span>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">// libs.versions.toml
 [libraries]
-wirokit <span class="pl-k">=</span> { module <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>ai.wiro:wirokit<span class="pl-pds">"</span></span>, version <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>0.1.0<span class="pl-pds">"</span></span> }
+wirokit = { module = "ai.wiro:wirokit", version = "0.1.0" }
 
-<span class="pl-c"><span class="pl-c">//</span> module build.gradle.kts</span>
+// module build.gradle.kts
 dependencies {
     implementation(libs.wirokit)
-}</pre></div>
+}
+</code></pre>
 <h3 dir="auto" id="gradle-kotlin-dsl">Gradle (Kotlin DSL)</h3>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate">repositories {
+<pre lang="kotlin" class="notranslate"><code class="notranslate">repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation(<span class="pl-s"><span class="pl-pds">"</span>ai.wiro:wirokit:0.1.0<span class="pl-pds">"</span></span>)
-}</pre></div>
+    implementation("ai.wiro:wirokit:0.1.0")
+}
+</code></pre>
 <h2 dir="auto" id="quick-start">Quick start</h2>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.Wiro</span>
-<span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroClient</span>
-<span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroTaskResult</span>
-<span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.subscribe</span>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">import ai.wiro.wirokit.Wiro
+import ai.wiro.wirokit.WiroClient
+import ai.wiro.wirokit.WiroTaskResult
+import ai.wiro.wirokit.subscribe
 
-<span class="pl-k">public</span> <span class="pl-k">suspend</span> <span class="pl-k">fun</span> <span class="pl-en">generateImage</span>() {
-    <span class="pl-k">val</span> client <span class="pl-k">=</span> <span class="pl-en">WiroClient</span>(apiKey <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>your-api-key<span class="pl-pds">"</span></span>)
-    <span class="pl-k">try</span> {
-        <span class="pl-k">val</span> result <span class="pl-k">=</span> client.subscribe(
-            <span class="pl-en">Wiro</span>.flux2Pro(
-                prompt <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>A cinematic mountain lake<span class="pl-pds">"</span></span>,
-                width <span class="pl-k">=</span> <span class="pl-c1">1024</span>,
-                height <span class="pl-k">=</span> <span class="pl-c1">1024</span>,
+public suspend fun generateImage() {
+    val client = WiroClient(apiKey = "your-api-key")
+    try {
+        val result = client.subscribe(
+            Wiro.flux2Pro(
+                prompt = "A cinematic mountain lake",
+                width = 1024,
+                height = 1024,
             ),
         )
 
-        <span class="pl-k">when</span> (result) {
-            <span class="pl-k">is</span> <span class="pl-en">WiroTaskResult</span>.<span class="pl-en">Success</span> <span class="pl-k">-&gt;</span>
-                <span class="pl-c1">println</span>(result.task.outputs.firstOrNull()?.url)
-            <span class="pl-k">is</span> <span class="pl-en">WiroTaskResult</span>.<span class="pl-en">Failure</span> <span class="pl-k">-&gt;</span>
-                <span class="pl-c1">println</span>(<span class="pl-s"><span class="pl-pds">"</span>Failed: <span class="pl-e">${result.reason}</span><span class="pl-pds">"</span></span>)
+        when (result) {
+            is WiroTaskResult.Success -&gt;
+                println(result.task.outputs.firstOrNull()?.url)
+            is WiroTaskResult.Failure -&gt;
+                println("Failed: ${result.reason}")
         }
-    } <span class="pl-k">finally</span> {
+    } finally {
         client.close()
     }
-}</pre></div>
+}
+</code></pre>
 <blockquote>
 <p dir="auto"><strong>Mobile tip:</strong> Prefer <code class="notranslate">WiroClient(proxyUrl = ..., headers = ...)</code> in shipped<br>
 apps so long-lived API secrets never ship inside the binary.</p>
 </blockquote>
 <h2 dir="auto" id="authentication">Authentication</h2>
 <h3 dir="auto" id="api-key">API key</h3>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">val</span> client <span class="pl-k">=</span> <span class="pl-en">WiroClient</span>(apiKey <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>your-api-key<span class="pl-pds">"</span></span>)</pre></div>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">val client = WiroClient(apiKey = "your-api-key")
+</code></pre>
 <h3 dir="auto" id="api-key--hmac-signature">API key + HMAC signature</h3>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">val</span> client <span class="pl-k">=</span> <span class="pl-en">WiroClient</span>(
-    apiKey <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>your-api-key<span class="pl-pds">"</span></span>,
-    apiSecret <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>your-api-secret<span class="pl-pds">"</span></span>,
-)</pre></div>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">val client = WiroClient(
+    apiKey = "your-api-key",
+    apiSecret = "your-api-secret",
+)
+</code></pre>
 <h3 dir="auto" id="proxy-recommended-for-production">Proxy (recommended for production)</h3>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">val</span> client <span class="pl-k">=</span> <span class="pl-en">WiroClient</span>(
-    proxyUrl <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>https://api.myapp.com/wiro/v1<span class="pl-pds">"</span></span>,
-    headers <span class="pl-k">=</span> <span class="pl-c1">mapOf</span>(<span class="pl-s"><span class="pl-pds">"</span>Authorization<span class="pl-pds">"</span></span> to <span class="pl-s"><span class="pl-pds">"</span>Bearer app-token<span class="pl-pds">"</span></span>),
-)</pre></div>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">val client = WiroClient(
+    proxyUrl = "https://api.myapp.com/wiro/v1",
+    headers = mapOf("Authorization" to "Bearer app-token"),
+)
+</code></pre>
 <p dir="auto">Your backend attaches Wiro AI credentials server-side. The SDK never stores an<br>
 API key in proxy mode.</p>
 <h2 dir="auto" id="which-call-do-i-need">Which call do I need?</h2>
@@ -214,59 +222,62 @@ API key in proxy mode.</p>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> Typed</span>
-<span class="pl-k">val</span> request <span class="pl-k">=</span> <span class="pl-en">Wiro</span>.flux2Pro(
-    prompt <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>Sunset over the bay<span class="pl-pds">"</span></span>,
-    width <span class="pl-k">=</span> <span class="pl-c1">1024</span>,
-    height <span class="pl-k">=</span> <span class="pl-c1">1024</span>,
+<pre lang="kotlin" class="notranslate"><code class="notranslate">// Typed
+val request = Wiro.flux2Pro(
+    prompt = "Sunset over the bay",
+    width = 1024,
+    height = 1024,
 )
 
-<span class="pl-c"><span class="pl-c">//</span> Dynamic model request</span>
-<span class="pl-k">val</span> <span class="pl-c1">dynamic</span> <span class="pl-k">=</span> <span class="pl-en">Wiro</span>.model(
-    slug <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>black-forest-labs/flux-2-pro<span class="pl-pds">"</span></span>,
-    parameters <span class="pl-k">=</span> <span class="pl-c1">mapOf</span>(
-        <span class="pl-s"><span class="pl-pds">"</span>prompt<span class="pl-pds">"</span></span> to <span class="pl-en">WiroValue</span>.<span class="pl-en">StringValue</span>(<span class="pl-s"><span class="pl-pds">"</span>Sunset over the bay<span class="pl-pds">"</span></span>),
-        <span class="pl-s"><span class="pl-pds">"</span>width<span class="pl-pds">"</span></span> to <span class="pl-en">WiroValue</span>.number(<span class="pl-c1">1024</span>),
-        <span class="pl-s"><span class="pl-pds">"</span>height<span class="pl-pds">"</span></span> to <span class="pl-en">WiroValue</span>.number(<span class="pl-c1">1024</span>),
+// Dynamic model request
+val dynamic = Wiro.model(
+    slug = "black-forest-labs/flux-2-pro",
+    parameters = mapOf(
+        "prompt" to WiroValue.StringValue("Sunset over the bay"),
+        "width" to WiroValue.number(1024),
+        "height" to WiroValue.number(1024),
     ),
-)</pre></div>
+)
+</code></pre>
 <h2 dir="auto" id="polling-and-websocket-tracking">Polling and WebSocket tracking</h2>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroTaskTrackingMode</span>
-<span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.subscribeStream</span>
-<span class="pl-k">import</span> <span class="pl-smi">kotlinx.coroutines.flow.collect</span>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">import ai.wiro.wirokit.WiroTaskTrackingMode
+import ai.wiro.wirokit.subscribeStream
+import kotlinx.coroutines.flow.collect
 
-<span class="pl-c"><span class="pl-c">//</span> Default: polling `/Task/Detail`</span>
-client.subscribeStream(request).collect { update <span class="pl-k">-&gt;</span>
-    <span class="pl-c1">println</span>(update.status?.apiValue)
+// Default: polling `/Task/Detail`
+client.subscribeStream(request).collect { update -&gt;
+    println(update.status?.apiValue)
 }
 
-<span class="pl-c"><span class="pl-c">//</span> WebSocket with detail + polling fallback on early close</span>
+// WebSocket with detail + polling fallback on early close
 client.subscribeStream(
-    request <span class="pl-k">=</span> request,
-    trackingMode <span class="pl-k">=</span> <span class="pl-en">WiroTaskTrackingMode</span>.<span class="pl-en">WEB_SOCKET</span>,
-).collect { update <span class="pl-k">-&gt;</span>
-    <span class="pl-c1">println</span>(update.status?.apiValue)
-}</pre></div>
+    request = request,
+    trackingMode = WiroTaskTrackingMode.WEB_SOCKET,
+).collect { update -&gt;
+    println(update.status?.apiValue)
+}
+</code></pre>
 <p dir="auto"><code class="notranslate">subscribeStream</code> is <code class="notranslate">suspend</code> and completes the billable <code class="notranslate">/Run</code> <strong>before</strong><br>
 returning the <code class="notranslate">Flow</code>, so collecting (or re-collecting) never repeats the run.</p>
 <h2 dir="auto" id="uploads">Uploads</h2>
-<div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroFileInput</span>
-<span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroUriContentSource</span>
+<pre lang="kotlin" class="notranslate"><code class="notranslate">import ai.wiro.wirokit.WiroFileInput
+import ai.wiro.wirokit.WiroUriContentSource
 
-<span class="pl-c"><span class="pl-c">//</span> In-memory bytes</span>
-<span class="pl-k">val</span> bytes <span class="pl-k">=</span> <span class="pl-en">WiroFileInput</span>.<span class="pl-en">Bytes</span>(
-    bytes <span class="pl-k">=</span> imageBytes,
-    fileName <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>photo.png<span class="pl-pds">"</span></span>,
+// In-memory bytes
+val bytes = WiroFileInput.Bytes(
+    bytes = imageBytes,
+    fileName = "photo.png",
 )
 
-<span class="pl-c"><span class="pl-c">//</span> Content URI (streamed; not fully buffered by default)</span>
-<span class="pl-k">val</span> uriInput <span class="pl-k">=</span> <span class="pl-en">WiroFileInput</span>.<span class="pl-en">ContentUri</span>(
-    uri <span class="pl-k">=</span> contentUri,
-    fileName <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>photo.png<span class="pl-pds">"</span></span>,
+// Content URI (streamed; not fully buffered by default)
+val uriInput = WiroFileInput.ContentUri(
+    uri = contentUri,
+    fileName = "photo.png",
 )
-<span class="pl-k">val</span> source <span class="pl-k">=</span> <span class="pl-en">WiroUriContentSource</span>.from(contentResolver)
+val source = WiroUriContentSource.from(contentResolver)
 client.uploadFile(uriInput, source)
-<span class="pl-c"><span class="pl-c">//</span> or ContentResolver overload: client.uploadFile(uriInput, contentResolver)</span></pre></div>
+// or ContentResolver overload: client.uploadFile(uriInput, contentResolver)
+</code></pre>
 <p dir="auto">Unresolved file inputs inside run parameters are uploaded automatically before<br>
 <code class="notranslate">/Run</code>.</p>
 <h2 dir="auto" id="coroutine-cancellation-and-lifecycle">Coroutine cancellation and lifecycle</h2>
@@ -294,13 +305,15 @@ Keystore-backed AES-GCM. Do not commit credentials.</li>
 </ul>
 <h2 dir="auto" id="example-app">Example app</h2>
 <p dir="auto">Open the <code class="notranslate">app</code> run configuration in Android Studio, or:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./gradlew :app:assembleDebug</pre></div>
+<pre lang="shell" class="notranslate"><code class="notranslate">./gradlew :app:assembleDebug
+</code></pre>
 <p dir="auto">Configure an API key or proxy URL in <strong>Settings</strong> for a debug build. Minified<br>
 release builds only accept a backend proxy URL. The demo generates a Flux 2<br>
 Pro image with live status, Coil rendering, and local/API cancel/kill.</p>
 <h2 dir="auto" id="agent-skill">Agent skill</h2>
 <p dir="auto">This repository includes an agent skill, <code class="notranslate">wiro-kotlin</code>, in <a href="https://github.com/wiroai/Kotlin-QuickStart/blob/main/skills/wiro-kotlin/SKILL.md"><code class="notranslate">skills/wiro-kotlin/SKILL.md</code></a>. It shows coding agents such as Claude Code, Codex and Cursor how to use WiroKit in Android and Kotlin apps. Add it to your agent with:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npx skills add wiroai/Kotlin-QuickStart --skill wiro-kotlin</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">npx skills add wiroai/Kotlin-QuickStart --skill wiro-kotlin
+</code></pre>
 <h2 dir="auto" id="documentation">Documentation</h2>
 <ul dir="auto">
 <li>Product docs: <a href="https://wiro.ai/docs">https://wiro.ai/docs</a></li>
@@ -313,14 +326,15 @@ Pro image with live status, Coil rendering, and local/API cancel/kill.</p>
 <li>Local consumer fixture: <a href="https://github.com/wiroai/Kotlin-QuickStart/blob/main/consumer-fixture/"><code class="notranslate">consumer-fixture/</code></a></li>
 </ul>
 <h2 dir="auto" id="development">Development</h2>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./gradlew :wirokit:testDebugUnitTest :wirokit:verifyCoverageGate
+<pre lang="shell" class="notranslate"><code class="notranslate">./gradlew :wirokit:testDebugUnitTest :wirokit:verifyCoverageGate
 ./gradlew :app:testDebugUnitTest
 ./gradlew :wirokit:assembleRelease
 ./gradlew spotlessCheck detekt
 ./gradlew :wirokit:lintRelease :app:lintRelease
 ./gradlew :wirokit:releaseApiCheck
 ./gradlew :wirokit:publishToMavenLocal
-./gradlew :consumer-fixture:testDebugUnitTest</pre></div>
+./gradlew :consumer-fixture:testDebugUnitTest
+</code></pre>
 <h2 dir="auto" id="more-from-wiro-ai">More from Wiro AI</h2>
 <markdown-accessiblity-table><table role="table">
 <thead>
