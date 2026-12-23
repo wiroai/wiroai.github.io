@@ -704,7 +704,11 @@ that only render text, and MCP resource links for generated media.<br>
 A program that prices each setting itself can get a model's price rows, as Wiro<br>
 bills them, from <code class="notranslate">get_model_schema</code>: it sends <code class="notranslate">_meta: { "ai.wiro/priceList": true }</code><br>
 in the <code class="notranslate">tools/call</code> params, and the result's <code class="notranslate">_meta</code> holds the rows under the same<br>
-key (<code class="notranslate">PRICE_LIST_META_KEY</code>). Without that ask the rows are left out.<br>
+key (<code class="notranslate">PRICE_LIST_META_KEY</code>). Without that ask the rows are left out. On a row<br>
+priced per output file, <code class="notranslate">priceInput</code> is what each input image adds to every output<br>
+file: a run costs output files x (<code class="notranslate">price</code> + input images x <code class="notranslate">priceInput</code>), counting<br>
+every image in <code class="notranslate">inputImage</code>, <code class="notranslate">inputImageUrl</code>, <code class="notranslate">inputImageMultiple</code> and<br>
+<code class="notranslate">inputImageUrlMultiple</code>.<br>
 Every tool that takes arguments refuses an argument it does not know and names<br>
 the right one where it can, such as <code class="notranslate">taskid</code> for <code class="notranslate">task_id</code>. The one exception is<br>
 a call that carries <code class="notranslate">toolCallId</code>, a key some clients add on their own: it reads<br>
@@ -724,6 +728,14 @@ Only validated fields are projected into structured MCP output. When segments<br
 are present, <code class="notranslate">response</code> is derived from ordered <code class="notranslate">answer</code> segments instead of<br>
 raw debug transport; tasks without a typed projection retain their normal<br>
 <code class="notranslate">debugoutput</code> response.</p>
+<p dir="auto">When a run changed or left out an input so the model could read it, such as a<br>
+picture larger than the model reads, read at a smaller size, Wiro says so: one<br>
+line each, starting with <code class="notranslate">Warning: </code>, and only when something was changed. The<br>
+text of <code class="notranslate">run_model</code>, <code class="notranslate">get_task</code> and <code class="notranslate">wait_for_task</code> shows them under Warnings<br>
+above the answer. A Studio run in <code class="notranslate">list_studio_results</code> or an agent turn, and a<br>
+workflow output that holds an LLM step's answer, show them beside that answer<br>
+the same way. They are never part of the answer, its segments or <code class="notranslate">text</code>, and<br>
+the structured result does not carry them yet.</p>
 <p dir="auto">Completed tool calls return a continuation template in the existing<br>
 <code class="notranslate">nextAction</code>. Execute each call, replace the output placeholders, and pass the<br>
 same ordinary <code class="notranslate">run_model.params</code> object back:</p>
