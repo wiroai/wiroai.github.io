@@ -249,6 +249,18 @@ client.subscribeStream(
 }</pre></div>
 <p dir="auto"><code class="notranslate">subscribeStream</code> is <code class="notranslate">suspend</code> and completes the billable <code class="notranslate">/Run</code> <strong>before</strong><br>
 returning the <code class="notranslate">Flow</code>, so collecting (or re-collecting) never repeats the run.</p>
+<h2 dir="auto" id="prices-and-charges">Prices and charges</h2>
+<ul dir="auto">
+<li><code class="notranslate">WiroModel.dynamicPrice</code> holds the price rows of a model as JSON text, and<br>
+<code class="notranslate">approximateCost</code> is <code class="notranslate">0</code> for a model that has them. Both are list prices.<br>
+<code class="notranslate">WiroModel.discount</code> is the percent that comes off (<code class="notranslate">100</code> means the run is<br>
+free).</li>
+<li><code class="notranslate">WiroTask.chargedCost</code> is what a run cost you in US dollars, and <code class="notranslate">totalCost</code><br>
+is its list price. The charge is booked a second or two after the run ends,<br>
+so <code class="notranslate">chargedCost</code> is often <code class="notranslate">null</code> on the task you get back. Show the outputs<br>
+first, then read the task again with <code class="notranslate">client.getTask(token)</code>. A free, failed<br>
+or cancelled run has a <code class="notranslate">chargedCost</code> of <code class="notranslate">0</code>.</li>
+</ul>
 <h2 dir="auto" id="uploads">Uploads</h2>
 <div class="highlight highlight-source-kotlin" dir="auto"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroFileInput</span>
 <span class="pl-k">import</span> <span class="pl-smi">ai.wiro.wirokit.WiroUriContentSource</span>

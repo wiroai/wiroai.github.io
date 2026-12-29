@@ -238,6 +238,12 @@ terminal task. <code class="notranslate">trackingMode</code> can be <code class=
 default. Both modes emit sealed <code class="notranslate">WiroTaskUpdate</code> variants. Failures expose a<br>
 typed <code class="notranslate">reason</code>, and <code class="notranslate">result.task.elapsed</code> reports fractional task duration as<br>
 a <code class="notranslate">Duration</code>.</p>
+<p dir="auto"><code class="notranslate">task.chargedCost</code> is what the run cost you in US dollars, and <code class="notranslate">task.totalCost</code><br>
+is the list price before any discount. The charge is booked a second or two<br>
+after the run ends, so <code class="notranslate">chargedCost</code> is often <code class="notranslate">null</code> on the task you get back.<br>
+Show the outputs first, then read the task again with<br>
+<code class="notranslate">client.getTask(taskToken)</code>. A free, failed or cancelled run has a<br>
+<code class="notranslate">chargedCost</code> of <code class="notranslate">0</code>.</p>
 <p dir="auto">Use the lower-level API when submission and tracking must be managed separately:</p>
 <div class="highlight highlight-source-dart" dir="auto"><pre class="notranslate"><span class="pl-k">final</span> run <span class="pl-k">=</span> <span class="pl-k">await</span> client.<span class="pl-en">runModel</span>(
   <span class="pl-c1">WiroModelId</span>(<span class="pl-s">'google'</span>, <span class="pl-s">'veo3-1'</span>),
@@ -268,8 +274,14 @@ schema.<span class="pl-en">validate</span>({
   <span class="pl-s">'durationSeconds'</span><span class="pl-k">:</span> <span class="pl-s">'4'</span>,
 });</pre></div>
 <p dir="auto">Select, number, and text parameter variants expose typed <code class="notranslate">defaultValue</code><br>
-fields. Unknown variants preserve dynamic defaults, while file parameter<br>
-defaults remain available through <code class="notranslate">parameter.raw['default']</code>.</p>
+fields. Number variants also expose <code class="notranslate">minimum</code>, <code class="notranslate">maximum</code>, and <code class="notranslate">step</code>, and<br>
+<code class="notranslate">validate</code> reports a number outside the first two. Unknown variants preserve<br>
+dynamic defaults, while file parameter defaults remain available through<br>
+<code class="notranslate">parameter.raw['defaultvalue']</code>.</p>
+<p dir="auto"><code class="notranslate">schema.model</code> and the models from <code class="notranslate">searchModels</code> carry the prices. The price<br>
+rows are in <code class="notranslate">dynamicPrice</code>; <code class="notranslate">approximateCost</code> is <code class="notranslate">0</code> for a model that has them.<br>
+Both are list prices, and <code class="notranslate">discount</code> is the percent that comes off (<code class="notranslate">100</code> means<br>
+the run is free).</p>
 <h2 dir="auto" id="file-inputs-and-uploads">File inputs and uploads</h2>
 <p dir="auto">File parameters take <code class="notranslate">WiroFileInput</code> values. Wrap an already-hosted file<br>
 with <code class="notranslate">WiroFileInput.url</code>, or pass raw device bytes (a gallery pick, a<br>
