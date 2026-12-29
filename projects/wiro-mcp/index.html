@@ -242,6 +242,10 @@ WIRO_API_SECRET=your-api-secret
 <td>Scheduled and recent model price changes (each price before and after, and when), and the models being retired, with the model to use instead</td>
 </tr>
 <tr>
+<td><code class="notranslate">list_model_regions</code></td>
+<td>Where models run: the regions, and the models in one by region, category or search</td>
+</tr>
+<tr>
 <td><code class="notranslate">run_model</code></td>
 <td>Run any model, waiting up to 45s by default (up to an hour with <code class="notranslate">timeout_seconds</code>) before it returns a recoverable task token</td>
 </tr>
@@ -595,8 +599,10 @@ at least 1 day. A rule for the whole wallet also deletes older records every day
 activity logs of deployed agents, never sooner than after 1 day, and in a team what Wiro's own<br>
 apps keep for its admins, never sooner than after 7 days.</p>
 <p dir="auto">A PII Protection rule makes every text model run it covers hide personal data from the model,<br>
-as <code class="notranslate">pii_protection</code> <code class="notranslate">"ai"</code> does, whatever the run itself asks for: the runs of the whole<br>
-wallet, one team member, one API key or one way in. Any other model, such as one that makes<br>
+at the rule's level or higher, whatever the run itself asks for: the runs of the whole<br>
+wallet, one team member, one API key or one way in. The level is <code class="notranslate">ai</code>, <code class="notranslate">client</code> or <code class="notranslate">live</code>; the<br>
+last two keep the values in the person's own browser, so they count on wiro.ai only, and a<br>
+run from anywhere else goes at <code class="notranslate">ai</code> under such a rule. Any other model, such as one that makes<br>
 pictures, video or sound, gets its prompt as it was written. A rule does not cover agents,<br>
 Studio, the Workflow Agent or workflows; a deployed agent has a PII Protection setting of its<br>
 own.</p>
@@ -630,7 +636,7 @@ own.</p>
 </tr>
 <tr>
 <td><code class="notranslate">manage_pii_protection</code></td>
-<td>Set or remove a PII Protection rule, after your confirmation</td>
+<td>Set, change or remove a PII Protection rule and its level, after your confirmation</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
