@@ -71,7 +71,7 @@ async/await and has no third-party dependencies.</p>
 <div class="highlight highlight-source-swift" dir="auto"><pre class="notranslate"><span class="pl-ent">dependencies:</span> <span class="pl-kos">[</span>
     <span class="pl-kos">.</span><span class="pl-en">package</span><span class="pl-kos">(</span>
         <span class="pl-s1">url</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">https://github.com/wiroai/Swift-QuickStart.git</span><span class="pl-s">"</span><span class="pl-kos">,</span>
-        <span class="pl-s1">from</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">0.1.0</span><span class="pl-s">"</span>
+        <span class="pl-s1">from</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">0.2.0</span><span class="pl-s">"</span>
     <span class="pl-kos">)</span><span class="pl-kos">,</span>
 <span class="pl-kos">]</span><span class="pl-kos">,</span></pre></div>
 <p dir="auto">Or in Xcode choose <strong>File &gt; Add Package Dependencies...</strong> and enter the<br>
@@ -216,7 +216,21 @@ time, and throw <code class="notranslate">WiroError.validation</code> when a val
     <span class="pl-s">"</span><span class="pl-s">durationSeconds</span><span class="pl-s">"</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">4</span><span class="pl-s">"</span><span class="pl-kos">,</span>
 <span class="pl-kos">]</span><span class="pl-kos">)</span></pre></div>
 <p dir="auto"><code class="notranslate">validate</code> returns human-readable problems and an empty array when the<br>
-parameters satisfy the schema.</p>
+parameters satisfy the schema: a missing required value, an option the model<br>
+does not have, or a number outside its limits. <code class="notranslate">schema.parameters</code> carries each<br>
+setting's default, limits and options.</p>
+<h2 dir="auto" id="what-a-run-costs">What a run costs</h2>
+<p dir="auto">Before a run, <code class="notranslate">schema.model.dynamicPrice</code> holds the model's price rows as JSON<br>
+text (<a href="https://wiro.ai/docs/pricing">format</a>). <code class="notranslate">approximateCost</code> is <code class="notranslate">0</code> for a<br>
+model that has price rows. These are list prices: <code class="notranslate">schema.model.discount</code> is the<br>
+percent that comes off, and at <code class="notranslate">100</code> the run is free.</p>
+<p dir="auto">After a run, <code class="notranslate">task.chargedCost</code> is what your wallet paid, and <code class="notranslate">0</code> for a free,<br>
+failed or cancelled run. It is <code class="notranslate">nil</code> until the charge is booked, a second or two<br>
+after the run ends, so read the task again:</p>
+<div class="highlight highlight-source-swift" dir="auto"><pre class="notranslate"><span class="pl-k">try</span> <span class="pl-k">await</span> <span class="pl-smi">Task</span><span class="pl-kos">.</span><span class="pl-en">sleep</span><span class="pl-kos">(</span><span class="pl-s1">for</span><span class="pl-kos">:</span> <span class="pl-kos">.</span><span class="pl-en">seconds</span><span class="pl-kos">(</span><span class="pl-c1">2</span><span class="pl-kos">)</span><span class="pl-kos">)</span>
+<span class="pl-k">let</span> <span class="pl-s1">task</span> <span class="pl-c1">=</span> <span class="pl-k">try</span> <span class="pl-k">await</span> <span class="pl-s1">client</span><span class="pl-kos">.</span><span class="pl-en">getTask</span><span class="pl-kos">(</span><span class="pl-s1">token</span><span class="pl-kos">)</span> // run.taskToken
+<span class="pl-en">print</span><span class="pl-kos">(</span><span class="pl-s1">task</span><span class="pl-kos">.</span><span class="pl-s1">chargedCost</span> <span class="pl-k">as</span> <span class="pl-smi">Any</span><span class="pl-kos">)</span></pre></div>
+<p dir="auto"><code class="notranslate">task.totalCost</code> is the list price, also on a failed run.</p>
 <h2 dir="auto" id="polling-and-websocket-tracking">Polling and WebSocket tracking</h2>
 <p dir="auto">Polling is the default tracking mode:</p>
 <div class="highlight highlight-source-swift" dir="auto"><pre class="notranslate"><span class="pl-k">let</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">try</span> <span class="pl-k">await</span> <span class="pl-s1">client</span><span class="pl-kos">.</span><span class="pl-en">subscribe</span><span class="pl-kos">(</span>

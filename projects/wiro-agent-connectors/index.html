@@ -234,6 +234,12 @@
 <td>Available</td>
 </tr>
 <tr>
+<td><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/microsoft-365/README.md"><code class="notranslate">microsoft-365</code></a></td>
+<td><a href="https://www.microsoft.com/en-us/microsoft-365">Microsoft 365</a> for one person: Outlook mail (find, read with attachments, draft, reply, send, file), free times with colleagues and meetings with Teams links, OneDrive and SharePoint files (Word, Excel and PowerPoint read as text, downloads, uploads), and Teams chats and channels (read, search, send). Each part can be left out</td>
+<td>Microsoft OAuth access token</td>
+<td>Available</td>
+</tr>
+<tr>
 <td><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/notion/README.md"><code class="notranslate">notion</code></a></td>
 <td><a href="https://www.notion.com">Notion</a> pages and databases: search, read pages as Markdown or blocks, query databases with filters, create pages and rows, add and edit content, update properties, move to the trash and restore, and the rest of the API</td>
 <td>Notion API token</td>
@@ -489,6 +495,11 @@
 <td><code class="notranslate">meta-ads</code></td>
 <td><code class="notranslate">META_ADS_ACCESS_TOKEN</code> (with <code class="notranslate">META_ADS_APPSECRET_PROOF</code> when your app requires it), or <code class="notranslate">META_ADS_SYSTEMUSERTOKEN</code>; optional <code class="notranslate">META_ADS_PAGEMAPPINGS</code></td>
 <td>A user token from your own Meta app's sign-in, or a system user token from Meta Business Settings → Users → System users with the ad accounts assigned (<a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/meta-ads/README.md">step by step</a>).</td>
+</tr>
+<tr>
+<td><code class="notranslate">microsoft-365</code></td>
+<td><code class="notranslate">MICROSOFT_365_ACCESS_TOKEN</code>; optional <code class="notranslate">MICROSOFT_365_MAIL</code>, <code class="notranslate">MICROSOFT_365_CALENDAR</code>, <code class="notranslate">MICROSOFT_365_FILES</code>, <code class="notranslate">MICROSOFT_365_TEAMS</code></td>
+<td>A Microsoft Graph access token with the delegated permissions of the parts you use, from your own app in Microsoft Entra (<a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/microsoft-365/README.md">step by step</a>). The optional ones name the parts the connection covers (<code class="notranslate">on</code>; for files <code class="notranslate">own</code> or <code class="notranslate">all</code>; for Teams <code class="notranslate">chats</code> or <code class="notranslate">all</code>); without them it covers every part the token allows.</td>
 </tr>
 <tr>
 <td><code class="notranslate">notion</code></td>
@@ -3015,6 +3026,154 @@
 <td><code class="notranslate">api_request</code></td>
 <td>write</td>
 <td>A POST or DELETE under <code class="notranslate">/v26.0/</code> inside the chosen ad accounts, such as editing targeting or a name. Sent once, never retried.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto" id="microsoft-365">microsoft-365</h3>
+<p dir="auto"><a href="https://github.com/wiroai/Wiro-Agent-Connectors/blob/main/src/vendors/microsoft-365/README.md">Credentials, setup and limits</a>.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Kind</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">get_profile</code></td>
+<td>read</td>
+<td>The connected account's name, mail address and job title, and the parts the connection covers. A quick check that the sign-in works.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_mail_messages</code></td>
+<td>read</td>
+<td>Messages, newest first, by folder, unread state, time or conversation, or by an Outlook search such as <code class="notranslate">from:alex subject:invoice</code>: sender, recipients, subject, time, a preview and whether each is read.</td>
+</tr>
+<tr>
+<td><code class="notranslate">get_mail_message</code></td>
+<td>read</td>
+<td>One message: its body as text (or as HTML), without the mail quoted below it when asked, and its attachments with their ids. A long body comes in parts that join up (<code class="notranslate">content_offset</code>).</td>
+</tr>
+<tr>
+<td><code class="notranslate">get_mail_attachment</code></td>
+<td>read</td>
+<td>An attachment's text (a Word, Excel or PowerPoint file, a text file, an attached message), or with <code class="notranslate">format: "file"</code> the file itself for the host.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_mail_folders</code></td>
+<td>read</td>
+<td>The mail folders with their ids and their numbers of messages and unread ones, and the folders inside one.</td>
+</tr>
+<tr>
+<td><code class="notranslate">create_mail_draft</code></td>
+<td>create</td>
+<td>Saves a new mail or a reply that quotes the original as a draft, in plain text or HTML. Nothing is sent.</td>
+</tr>
+<tr>
+<td><code class="notranslate">send_mail_draft</code></td>
+<td>create</td>
+<td>Sends a saved draft as it is.</td>
+</tr>
+<tr>
+<td><code class="notranslate">send_mail</code></td>
+<td>create</td>
+<td>Sends a new mail or a reply, to the sender or to everyone on the message, right away.</td>
+</tr>
+<tr>
+<td><code class="notranslate">mark_mail_as_read</code></td>
+<td>update</td>
+<td>Marks up to 20 messages read, or unread with <code class="notranslate">read: false</code>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">move_mail_messages</code></td>
+<td>update</td>
+<td>Moves up to 20 messages to another folder: the archive, one of the person's own, or Deleted Items.</td>
+</tr>
+<tr>
+<td><code class="notranslate">find_free_slots</code></td>
+<td>read</td>
+<td>Times when the person and up to 19 colleagues are all free, inside everyone's working hours or the hours given, with each one's busy times. Up to 60 days per call, with a cursor.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_events</code></td>
+<td>read</td>
+<td>The calendar's events in time order, each date of a repeating event by itself, filtered by words in the subject, the place or the people, with a cursor.</td>
+</tr>
+<tr>
+<td><code class="notranslate">get_event</code></td>
+<td>read</td>
+<td>One event with its text, the attendees' answers, the Teams link, the reminder and how it repeats.</td>
+</tr>
+<tr>
+<td><code class="notranslate">create_event</code></td>
+<td>create</td>
+<td>Creates an event or a meeting: attendees get an invitation, <code class="notranslate">online_meeting</code> adds a Teams link, <code class="notranslate">repeat</code> makes a series.</td>
+</tr>
+<tr>
+<td><code class="notranslate">update_event</code></td>
+<td>update</td>
+<td>Moves or changes an event, one date of a series or the whole series: only what is given changes, and attendees are told.</td>
+</tr>
+<tr>
+<td><code class="notranslate">delete_event</code></td>
+<td>delete</td>
+<td>Deletes an event; the attendees of a meeting the person organizes get a cancellation.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_files</code></td>
+<td>read</td>
+<td>Files and folders by name and content across OneDrive and SharePoint, or what is in a folder, with a cursor.</td>
+</tr>
+<tr>
+<td><code class="notranslate">read_file</code></td>
+<td>read</td>
+<td>A file's text, by its id or its link: Word, Excel sheet by sheet, PowerPoint, and text files. A long text comes in parts (<code class="notranslate">content_offset</code>).</td>
+</tr>
+<tr>
+<td><code class="notranslate">download_file</code></td>
+<td>read</td>
+<td>Hands a file to the host as a file, after checking its size against the host's file limit (25 MiB in the stdio CLI).</td>
+</tr>
+<tr>
+<td><code class="notranslate">upload_file</code></td>
+<td>create</td>
+<td>Saves a new file from a public https URL (up to 50 MB) or from text. It never replaces one: <code class="notranslate">if_exists</code> decides between stopping and another name.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_chats</code></td>
+<td>read</td>
+<td>The person's Teams chats, newest first, with their members and last message, found by a colleague's name or the topic.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_chat_messages</code></td>
+<td>read</td>
+<td>The messages of one chat, newest first, with their files and what they quote.</td>
+</tr>
+<tr>
+<td><code class="notranslate">search_messages</code></td>
+<td>read</td>
+<td>Teams messages by words, sender or date, in chats and channels, with the place each one is in. Microsoft allows it only with the permissions for both.</td>
+</tr>
+<tr>
+<td><code class="notranslate">send_chat_message</code></td>
+<td>create</td>
+<td>Sends a message to a chat as the person.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_channels</code></td>
+<td>read</td>
+<td>The teams the person is in, or the channels of one of them.</td>
+</tr>
+<tr>
+<td><code class="notranslate">list_channel_messages</code></td>
+<td>read</td>
+<td>The posts of a channel, those with the latest activity first, with their newest replies, or all replies of one post.</td>
+</tr>
+<tr>
+<td><code class="notranslate">send_channel_message</code></td>
+<td>create</td>
+<td>Posts in a channel, or answers a post there, as the person.</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>

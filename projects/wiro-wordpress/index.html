@@ -140,7 +140,7 @@
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p dir="auto">Each model's own settings come from <a href="https://wiro.ai/docs/models">Tool/Detail</a>: required settings the plugin does not set, such as a resolution, get the model's default, and the common values go to the fields the model has for them (its ratio menu or width and height, its voice menu, its upscale factor, its image field). Model lists and details are cached for 12 hours.</p>
+<p dir="auto">Each model's own settings come from <a href="https://wiro.ai/docs/models">Tool/Detail</a>: required settings the plugin does not set, such as a resolution, get the model's default, and the common values go to the fields the model has for them (its ratio menu or width and height, its voice menu, its upscale factor, its image field). Model lists and details are kept for an hour, and another API key reads its own.</p>
 <h2 dir="auto" id="how-it-works">How it works</h2>
 <p dir="auto">Every request is a job, stored as a private <code class="notranslate">wiro_ai_job</code> post with its user, task, model, state, cost and result.</p>
 <markdown-accessiblity-table><table role="table">
@@ -174,7 +174,7 @@
 </tbody>
 </table></markdown-accessiblity-table>
 <p dir="auto">The Wiro AI task token stays on the server; a job can only be read by the user who started it or by an administrator. Starting a job needs the access level from the settings plus edit rights on the post or image. Requests use the <a href="https://wiro.ai/docs/authentication"><code class="notranslate">x-api-key</code> header</a> (plus <code class="notranslate">x-nonce</code> and <code class="notranslate">x-signature</code> for signature-based projects), and the gateway gets the key as a Bearer token.</p>
-<p dir="auto">Prices follow the way Wiro AI bills a run: the first price row whose values match the request's settings, then the row's method (per run, per output file plus what each input image adds to it, per prompt character, per started 1024 x 1024 block of the output, per second of input audio or video, per input and output token, or by run time). LLM prices are estimated from the gateway's token prices.</p>
+<p dir="auto">Prices follow the way Wiro AI bills a run: the first price row whose values match the request's settings, then the row's method (per run, per output file plus what each input image adds to it, per prompt character, per started 1024 x 1024 block of the output and, on some models, of each input image, per second of input audio or video, per input and output token, or by run time). A setting the request leaves out counts with the model's default, as Wiro AI fills it in. The model's discount comes off every price. LLM prices are estimated from the gateway's token prices. A finished job records what the wallet paid (<code class="notranslate">chargedcost</code> in <code class="notranslate">Task/Detail</code>), not the list price.</p>
 <h2 dir="auto" id="hooks">Hooks</h2>
 <div class="highlight highlight-text-html-php" dir="auto"><pre class="notranslate"><span class="pl-c">// Who can use Wiro AI. The setting picks the starting value.</span>
 <span class="pl-en">add_filter</span>( <span class="pl-s">'<span class="pl-s">wiro_ai_generate_capability</span>'</span>, <span class="pl-k">fn</span> () =&gt; <span class="pl-s">'<span class="pl-s">manage_options</span>'</span> );
