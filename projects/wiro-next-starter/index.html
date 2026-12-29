@@ -78,14 +78,12 @@
 </ol>
 <p dir="auto">For a deployment only you use, set <code class="notranslate">BASIC_AUTH_PASSWORD</code> instead.</p>
 <h2 dir="auto" id="run-it-locally">Run it locally</h2>
-<pre lang="bash" class="notranslate"><code class="notranslate">git clone https://github.com/wiroai/Wiro-Next-Starter.git
-cd Wiro-Next-Starter
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">git clone https://github.com/wiroai/Wiro-Next-Starter.git
+<span class="pl-c1">cd</span> Wiro-Next-Starter
 npm install
-cp .env.example .env.local
-</code></pre>
+cp .env.example .env.local</pre></div>
 <p dir="auto">Put your key in <code class="notranslate">.env.local</code>, then start the dev server and open <a href="http://localhost:3000">http://localhost:3000</a>:</p>
-<pre lang="bash" class="notranslate"><code class="notranslate">npm run dev
-</code></pre>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm run dev</pre></div>
 <h2 dir="auto" id="environment-variables">Environment variables</h2>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -303,8 +301,7 @@ POST /api/chat                -&gt;  streamText(wiro(model))             -&gt;  
 </ul>
 <h2 dir="auto" id="agent-skill">Agent skill</h2>
 <p dir="auto">The repository ships an agent skill, <a href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/skills/wiro-nextjs/SKILL.md"><code class="notranslate">wiro-nextjs</code></a>, that teaches coding agents such as Claude Code, Cursor and Codex to build on Wiro AI in a Next.js app: the API key in route handlers and server actions, models and their prices from the catalog, tasks followed by polling or a webhook, file uploads, image, video and speech runs, and chat through the LLM gateway. It also maps the files of this starter. Install it in your project with:</p>
-<pre lang="bash" class="notranslate"><code class="notranslate">npx skills add wiroai/Wiro-Next-Starter --skill wiro-nextjs
-</code></pre>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npx skills add wiroai/Wiro-Next-Starter --skill wiro-nextjs</pre></div>
 <p dir="auto">Every code sample in the skill is also a file in <code class="notranslate">skills/wiro-nextjs/examples</code>, which <code class="notranslate">npm run typecheck</code> checks against the code of this repository, and <code class="notranslate">tests/skill.test.ts</code> keeps the two copies the same.</p>
 <h2 dir="auto" id="screenshots">Screenshots</h2>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-playground.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-playground.png" alt="The Playground: models of a category with their prices" style="max-width: 100%;"></a></p>
@@ -314,11 +311,10 @@ POST /api/chat                -&gt;  streamText(wiro(model))             -&gt;  
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-chat.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-chat.png" alt="The Chat page with a Markdown table from a chat model" style="max-width: 100%;"></a></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/wiroai/Wiro-Next-Starter/blob/main/.github/assets/screenshot-history.png"><img loading="lazy" src="https://raw.githubusercontent.com/wiroai/Wiro-Next-Starter/main/.github/assets/screenshot-history.png" alt="The History page with three runs and their costs" style="max-width: 100%;"></a></p>
 <h2 dir="auto" id="development">Development</h2>
-<pre lang="bash" class="notranslate"><code class="notranslate">npm run dev        # dev server on http://localhost:3000
-npm run check      # format check, lint, type check and tests
-npm run build      # production build
-npm start          # serve the production build
-</code></pre>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm run dev        <span class="pl-c"><span class="pl-c">#</span> dev server on http://localhost:3000</span>
+npm run check      <span class="pl-c"><span class="pl-c">#</span> format check, lint, type check and tests</span>
+npm run build      <span class="pl-c"><span class="pl-c">#</span> production build</span>
+npm start          <span class="pl-c"><span class="pl-c">#</span> serve the production build</span></pre></div>
 <p dir="auto">The tests cover the input handling and pricing, the catalog, the Run API client with request signing, task status mapping, every route handler, the password check and the code samples of the agent skill. They use a mocked <code class="notranslate">fetch</code> and make no network calls. CI runs them with the format check, lint, type check and build on Node.js 22 and 24.</p>
 <h2 dir="auto" id="costs">Costs</h2>
 <p dir="auto">Each run is billed to the Wiro AI account of the API key at the model's price, which the app shows before the run and which is listed on the model's page. Only successful tasks are billed. The app shows the billed amount under every result and chat reply, and the History page adds them up.</p>
