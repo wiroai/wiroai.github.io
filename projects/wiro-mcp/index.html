@@ -46,7 +46,7 @@
 <li><strong>Models</strong>: search the Wiro AI model catalog, read a model's parameters and price, run it and wait for the result, upload input files and browse past tasks.</li>
 <li><strong>Workflows</strong>: build multi-step workflows that chain models, run them, resume failed runs, browse the public gallery, and design workflows together with the Workflow Agent.</li>
 <li><strong>Agents</strong>: talk to Studio, the creative agent that runs models for you, and deploy, configure, run and message your own agents built from templates or from scratch, with the outside services they work with connected as connectors.</li>
-<li><strong>Controls</strong>: see and change your workspace's own rules, always after a change summary you confirm: Spend Limits (what it spends), Model Access (which models it runs), Data Retention (how long it keeps what a run was given and made) and PII Protection (whose text model runs hide personal data from the model).</li>
+<li><strong>Controls</strong>: see and change your workspace's own rules, always after a change summary you confirm: Spend Limits (what it spends), Model Access (which models it runs), Data Retention (how long it keeps what a run was given and made), PII Protection (whose text model runs hide personal data from the model) and Data Storage (where its files are stored, and which storage of your own gets a copy).</li>
 </ul>
 <p dir="auto">Playbooks explain each job step by step, so the assistant knows the order of calls, what costs money and what needs your approval. The hosted server at <code class="notranslate">https://mcp.wiro.ai/v1</code> serves the same tools with nothing to install.</p>
 <h2 dir="auto" id="quick-start">Quick Start</h2>
@@ -590,7 +590,8 @@ too, also from Uploaded Files, with the last run that used them. The run itself 
 model, time, status and price, and so do uploaded files that no run ever used, saved workflows<br>
 and their files, training runs and the models they made, and what you published. Every rule<br>
 that applies to a run counts, and the shortest time wins. A model's provider keeps its own copy<br>
-by its own rules.</p>
+by its own rules. Data Retention deletes files from Wiro's servers and CDN. A copy in a storage<br>
+of your own stays there until you delete it.</p>
 <p dir="auto">Chats with agents, Studio and the Workflow Agent go by these rules too: each message by its own<br>
 age, with everything before it in the chat, the runs the agent started for it, the files in it<br>
 and the agent's own copy. A rule for a member or an API key covers the chats they write in. An<br>
@@ -606,6 +607,21 @@ run from anywhere else goes at <code class="notranslate">ai</code> under such a 
 pictures, video or sound, gets its prompt as it was written. A rule does not cover agents,<br>
 Studio, the Workflow Agent or workflows; a deployed agent has a PII Protection setting of its<br>
 own.</p>
+<p dir="auto">A Data Storage rule says where Wiro stores the files of the whole wallet, one team member, one<br>
+API key, one way in or one agent: on the Wiro CDN (Paris, France), where files are without a<br>
+rule, or in Istanbul (Türkiye). It can also name a storage of your own, an S3 bucket or an SFTP<br>
+server, that gets a copy of every file or only of the files that are made. Every rule that<br>
+covers a file counts: Istanbul wins over Paris, and every storage that a rule names gets its<br>
+copy. A rule counts for files stored from then on, and files that are there already keep their<br>
+place and their links. Links to files in Istanbul begin with <code class="notranslate">https://api.wiro.ai</code> instead of<br>
+<code class="notranslate">https://cdn1.wiro.ai</code>, so a program that allows only cdn1.wiro.ai has to allow the other one<br>
+too. The rule says where files are stored: a run is still processed where its model runs.</p>
+<p dir="auto">You connect, change, try and disconnect a storage of your own at<br>
+<a href="https://wiro.ai/panel/controls/data-storage">wiro.ai/panel/controls/data-storage</a>. No tool<br>
+does, and none takes an access key, a password or a private key, so never paste one into a chat.<br>
+A storage that takes no files stops nothing: its copies wait and are tried again for 7 days, and<br>
+<code class="notranslate">get_controls</code> says since when and why. The copies are yours. Wiro never deletes them, also when<br>
+Data Retention deletes the file at Wiro.</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -616,7 +632,7 @@ own.</p>
 <tbody>
 <tr>
 <td><code class="notranslate">get_controls</code></td>
-<td>Show the workspace's spend limits with what each used, what running work holds, what is left and when it resets (UTC), its Model Access, Data Retention and PII Protection rules in plain words, who changed each limit and rule last, which of them cover this connection's own runs, a team's departments with their people, and this month's or today's spending by way in, member, API key and agent</td>
+<td>Show the workspace's spend limits with what each used, what running work holds, what is left and when it resets (UTC), its Model Access, Data Retention, PII Protection and Data Storage rules in plain words, the connected storages with their state, who changed each limit and rule last, which of them cover this connection's own runs, a team's departments with their people, and this month's or today's spending by way in, member, API key and agent</td>
 </tr>
 <tr>
 <td><code class="notranslate">check_model_access</code></td>
@@ -637,6 +653,10 @@ own.</p>
 <tr>
 <td><code class="notranslate">manage_pii_protection</code></td>
 <td>Set, change or remove a PII Protection rule and its level, after your confirmation</td>
+</tr>
+<tr>
+<td><code class="notranslate">manage_data_storage</code></td>
+<td>Show the Data Storage rules and the connected storages, and set or remove a rule, after your confirmation: where files are stored, and which storage of your own gets a copy of what</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -861,7 +881,7 @@ say it as well. A run that no rule covers has no <code class="notranslate">dataR
 <p dir="auto">Agent chain:<br>
 <code class="notranslate">list_agent_templates → get_agent_template → deploy_agent → list_agent_connectors → connect_agent_connector / set_agent_credentials / bind_agent_project → control_agent → send_agent_message</code></p>
 <p dir="auto">Controls chain:<br>
-<code class="notranslate">get_controls → manage_spend_limit, manage_model_access, manage_data_retention or manage_pii_protection (change summary) → its nextAction, with confirm: true</code></p>
+<code class="notranslate">get_controls → manage_spend_limit, manage_model_access, manage_data_retention, manage_pii_protection or manage_data_storage (change summary) → its nextAction, with confirm: true</code></p>
 <h2 dir="auto" id="hosted-mcp-server">Hosted MCP Server</h2>
 <p dir="auto">Wiro AI also hosts the same tools at <code class="notranslate">https://mcp.wiro.ai/v1</code> over streamable HTTP, so nothing has to be installed locally. Send your credentials in the <code class="notranslate">Authorization</code> header as shown under <a href="#authentication">Authentication</a>. The <a href="https://wiro.ai/docs/wiro-mcp-server">MCP Server documentation</a> has setup instructions for each client.</p>
 <h3 dir="auto" id="install-as-a-plugin">Install as a plugin</h3>
